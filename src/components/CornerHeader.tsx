@@ -7,6 +7,41 @@ import { navLinks } from "@/lib/nav";
 
 const menuRow = 24;
 const menuGap = 24;
+const textTags = new Set(["P", "H1", "H2", "H3", "LI", "SPAN", "BUTTON"]);
+
+function textCoversLogo(logo: HTMLElement) {
+  const rect = logo.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return false;
+
+  const xs = [rect.left + 8, rect.left + rect.width / 2, rect.right - 8];
+  const ys = [rect.top + 6, rect.top + rect.height / 2, rect.bottom - 6];
+  const points = xs.flatMap((x) => ys.map((y) => [x, y]));
+
+  return points.some(([x, y]) => {
+    if (x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) {
+      return false;
+    }
+
+    for (const node of document.elementsFromPoint(x, y)) {
+      if (!(node instanceof Element)) continue;
+      if (node === logo || logo.contains(node) || node.contains(logo)) continue;
+      if (node.closest("[data-corner-ui]")) continue;
+
+      const tag = node.tagName;
+      if (!textTags.has(tag)) return false;
+      if (tag === "P" || tag === "H1" || tag === "H2" || tag === "H3") return true;
+      if (node.querySelector("img, picture, video")) {
+        const ownText = Array.from(node.childNodes).some(
+          (child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim(),
+        );
+        return ownText;
+      }
+      return Boolean(node.textContent?.trim() || node.getAttribute("aria-label"));
+    }
+
+    return false;
+  });
+}
 
 export const cornerListClass =
   "overflow-y-auto max-h-[calc(100svh-var(--corner-max))] md:max-h-[calc(100svh-var(--corner-max-md))]";
@@ -21,7 +56,9 @@ export function cornerListStyle(): CSSProperties {
 
 export function CornerHeader({ currentHref }: { currentHref: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoCovered, setLogoCovered] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
   const currentLink = navLinks.find((link) => link.href === currentHref);
   const otherLinks = navLinks.filter((link) => link.href !== currentHref);
 
@@ -38,6 +75,38 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [menuOpen]);
 
+  useEffect(() => {
+    let frame = 0;
+
+    const check = () => {
+      frame = 0;
+      const logo = logoRef.current;
+      if (!logo || menuOpen) {
+        setLogoCovered(false);
+        return;
+      }
+      const covered = textCoversLogo(logo);
+      setLogoCovered((current) => (current === covered ? current : covered));
+    };
+
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(check);
+    };
+
+    document.addEventListener("scroll", schedule, true);
+    window.addEventListener("scroll", schedule, true);
+    window.addEventListener("resize", schedule);
+    schedule();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [menuOpen]);
+
   return (
     <>
       <div
@@ -47,9 +116,15 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
         }`}
       />
       <Link
+        ref={logoRef}
         href="/"
         aria-label="The Office"
-        className="fixed top-5 left-5 z-30 md:top-[75px] md:left-[75px]"
+        aria-hidden={logoCovered}
+        tabIndex={logoCovered ? -1 : undefined}
+        data-corner-ui=""
+        className={`fixed top-5 left-5 z-30 transition-opacity duration-300 ease-linear motion-reduce:transition-none md:top-[75px] md:left-[75px] ${
+          logoCovered ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
       >
         <LogoMark
           priority
@@ -60,6 +135,7 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
 
       <div
         ref={menuRef}
+        data-corner-ui=""
         className="fixed top-5 right-5 z-30 md:top-[75px] md:right-[75px]"
       >
         <div className="flex items-start justify-end gap-5">

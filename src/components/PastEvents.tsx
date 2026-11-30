@@ -88,7 +88,7 @@ export function PastEvents() {
                 {active.photos.map((photo) => (
                   <li
                     key={photo.src}
-                    className={`relative h-[42vh] shrink-0 md:h-[68vh] ${
+                    className={`relative h-[32vh] shrink-0 md:h-[52vh] ${
                       photo.tall ? "aspect-[3/4]" : "aspect-[4/3]"
                     }`}
                   >

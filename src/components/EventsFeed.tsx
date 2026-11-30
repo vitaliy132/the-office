@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CornerHeader } from "@/components/CornerHeader";
+import { LogoMark } from "@/components/LogoMark";
 
 const copy = "font-mono text-[12px] leading-[1.35] md:text-[10px]";
 
@@ -107,10 +108,30 @@ function Chevron({ direction }: { direction: "up" | "down" }) {
   );
 }
 
-const poster = {
+const housePartyPoster = {
   src: "/events/house-party-3.jpeg",
   alt: "The Office presents House Party 3.0 at Hyde Park, Saturday 5th December",
 };
+
+function AnnouncedPoster() {
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      <div
+        role="img"
+        aria-label="To be announced"
+        className="flex aspect-[4/5] h-full max-h-full w-auto max-w-full flex-col items-center justify-center border border-white px-6 text-center text-white"
+      >
+        <LogoMark alt="" className="h-16 w-auto md:h-24" />
+        <p className="mt-10 font-mono text-[12px] tracking-[0.42em] uppercase">
+          To be
+        </p>
+        <p className="mt-2 font-mono text-[12px] tracking-[0.42em] uppercase">
+          announced
+        </p>
+      </div>
+    </div>
+  );
+}
 
 const rooms = [
   ["THE OFFICE", "Drum and Bass"],
@@ -339,13 +360,33 @@ export function EventsFeed() {
 
         <aside className="order-first px-5 pt-28 md:order-none md:flex md:h-full md:min-h-0 md:items-center md:px-8 md:pt-36 md:pb-8 lg:pr-[75px] lg:pl-10">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-lg md:mx-0 md:aspect-auto md:h-full md:max-h-full md:w-full md:max-w-none">
-            <Image
-              src={poster.src}
-              alt={poster.alt}
-              fill
-              sizes="(min-width: 1024px) 50vw, (min-width: 768px) 46vw, 90vw"
-              className="object-contain object-center"
-            />
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={index}
+                custom={direction}
+                variants={pageMotion}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{
+                  duration: reduceMotion ? 0 : 0.7,
+                  ease: pageEase,
+                }}
+                className="absolute inset-0"
+              >
+                {index === 0 ? (
+                  <Image
+                    src={housePartyPoster.src}
+                    alt={housePartyPoster.alt}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, (min-width: 768px) 46vw, 90vw"
+                    className="object-contain object-center"
+                  />
+                ) : (
+                  <AnnouncedPoster />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </aside>
       </div>
