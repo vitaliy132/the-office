@@ -10,10 +10,10 @@ const copy = "font-mono text-[10px] leading-[1.35]";
 function Rule({ glyph }: { glyph: "=" | "-" }) {
   return (
     <div
-      className="overflow-hidden font-mono text-[13px] leading-none tracking-[0.18em] whitespace-nowrap"
+      className="w-full overflow-hidden font-mono text-[11px] leading-none tracking-[0.28em] whitespace-nowrap"
       aria-hidden
     >
-      {glyph.repeat(72)}
+      {glyph.repeat(160)}
     </div>
   );
 }
@@ -40,7 +40,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <div className="my-2">
         <Rule glyph="-" />
       </div>
-      <h2 className={`${copy} tracking-[0.18em]`}>{title}</h2>
+      <h2 className={`${copy} pl-[0.18em] text-center tracking-[0.18em]`}>{title}</h2>
       <div className="my-1.5">
         <Rule glyph="-" />
       </div>
@@ -72,7 +72,7 @@ function FaxPage({
       id={id}
       className="w-full text-white"
     >
-      <p className="text-center font-mono text-[9px] tracking-[0.42em] uppercase">
+      <p className="pl-[0.42em] text-center font-mono text-[9px] tracking-[0.42em] uppercase">
         {page}
       </p>
       {children}
@@ -138,10 +138,8 @@ export function EventsFeed() {
   return (
     <div className="flex h-svh min-h-0 flex-col overflow-hidden bg-black text-white">
       <CornerHeader currentHref="/events" />
-      <div className="h-28 shrink-0 md:h-40" />
-
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_200px] md:grid-rows-1 md:gap-10 md:px-10 lg:grid-cols-[minmax(0,1fr)_220px] lg:px-[75px]">
-        <div className="relative min-h-0">
+      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-1">
+        <div className="relative min-h-0 w-full">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={index}
@@ -154,17 +152,17 @@ export function EventsFeed() {
               duration: reduceMotion ? 0 : 0.7,
               ease: pageEase,
             }}
-            className="absolute inset-0 overflow-y-auto px-5 pb-4 md:px-0"
+            className="absolute inset-x-0 top-28 bottom-0 overflow-y-auto px-5 pb-4 md:top-40 md:pr-0 md:pl-10 lg:pl-[75px]"
             data-lenis-prevent
           >
         {index === 0 ? (
         <FaxPage page="Page 1" id="house-party-3">
           <div className="mt-2 space-y-1.5">
             <Rule glyph="=" />
-            <h1 className="text-center font-mono text-[12px] tracking-[0.42em]">
+            <h1 className="pl-[0.42em] text-center font-mono text-[12px] tracking-[0.42em]">
               THE OFFICE
             </h1>
-            <p className="text-center font-mono text-[11px] tracking-[0.18em]">
+            <p className="pl-[0.18em] text-center font-mono text-[11px] tracking-[0.18em]">
               *** HOUSE PARTY 3.0 ***
             </p>
             <Rule glyph="=" />
@@ -228,10 +226,10 @@ export function EventsFeed() {
         <FaxPage page="Page 2" id="file-002">
           <div className="mt-2 space-y-1.5">
             <Rule glyph="=" />
-            <h1 className="text-center font-mono text-[12px] tracking-[0.42em]">
+            <h1 className="pl-[0.42em] text-center font-mono text-[12px] tracking-[0.42em]">
               THE OFFICE
             </h1>
-            <p className="text-center font-mono text-[11px] tracking-[0.18em]">
+            <p className="pl-[0.18em] text-center font-mono text-[11px] tracking-[0.18em]">
               *** FILE #002 ***
             </p>
             <Rule glyph="=" />
@@ -249,8 +247,8 @@ export function EventsFeed() {
           </div>
 
           <div className={`space-y-2 ${copy}`}>
-            <p className="tracking-[0.16em]">THE OFFICE PRESENTS</p>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="pl-[0.16em] text-center tracking-[0.16em]">THE OFFICE PRESENTS</p>
+            <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
               <Redaction className="w-36 max-w-[40%]" label="Headliner classified" />
               <span>&</span>
               <Redaction className="w-36 max-w-[40%]" label="Headliner classified" />
@@ -288,7 +286,7 @@ export function EventsFeed() {
                 local artists and brands in the city. Full running order
                 remains confidential until further notice.
               </p>
-              <p className="tracking-[0.08em]">
+              <p className="pl-[0.08em] text-center tracking-[0.08em]">
                 FOUR ROOMS. FOUR DEPARTMENTS. NO ESCAPE.
               </p>
               <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
@@ -317,18 +315,19 @@ export function EventsFeed() {
         </AnimatePresence>
         </div>
 
-        <aside className="flex items-end justify-center px-5 pt-3 pb-2 md:items-center md:px-0 md:py-0">
-          {posters.map((poster) => (
-            <Image
-              key={poster.src}
-              src={poster.src}
-              alt={poster.alt}
-              width={poster.width}
-              height={poster.height}
-              sizes="220px"
-              className="h-auto w-[132px] max-h-[22vh] object-contain md:w-full md:max-h-[min(100%,520px)]"
-            />
-          ))}
+        <aside className="grid h-[34vh] w-full grid-rows-[minmax(0,1fr)] place-items-center px-6 md:h-full md:w-auto md:grid-rows-[7.5rem_minmax(0,1fr)] md:place-items-end md:px-0 md:pr-10 md:pb-4 md:pl-8 lg:pr-[75px] lg:pl-10">
+          <div className="relative col-start-1 row-start-1 h-full max-h-full w-auto max-w-full aspect-[4/5] md:col-start-1 md:row-start-2">
+            {posters.map((poster) => (
+              <Image
+                key={poster.src}
+                src={poster.src}
+                alt={poster.alt}
+                fill
+                sizes="(min-width: 768px) 42vw, 80vw"
+                className="object-contain object-center"
+              />
+            ))}
+          </div>
         </aside>
       </div>
 
