@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 type LogoMarkProps = {
-  size?: "sm" | "md" | "lg" | "hero" | "custom";
+  size?: "hero" | "custom";
   className?: string;
   priority?: boolean;
   alt?: string;
@@ -10,9 +10,6 @@ type LogoMarkProps = {
 const intrinsic = { width: 635, height: 393 };
 
 const sizes = {
-  sm: { className: "h-9", style: { width: "auto" }, ...intrinsic },
-  md: { className: "h-12", style: { width: "auto" }, ...intrinsic },
-  lg: { className: "h-20 sm:h-24", style: { width: "auto" }, ...intrinsic },
   hero: {
     className: "w-[min(78vw,520px)]",
     style: { height: "auto" },
@@ -22,7 +19,7 @@ const sizes = {
 };
 
 export function LogoMark({
-  size = "sm",
+  size = "custom",
   className = "",
   priority = false,
   alt = "The Office",

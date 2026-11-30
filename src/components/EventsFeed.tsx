@@ -111,8 +111,6 @@ const posters = [
   {
     src: "/events/WhatsApp Image 2026-11-30 at 18.02.59.jpeg",
     alt: "The Office presents House Party 3.0 at Hyde Park, Saturday 5th December",
-    width: 1280,
-    height: 1600,
   },
 ] as const;
 

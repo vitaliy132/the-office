@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Providers } from "@/components/Providers";
-import { SiteFrame } from "@/components/SiteFrame";
 import "./globals.css";
 
 const neueMontreal = localFont({
@@ -58,7 +57,7 @@ export default function RootLayout({
     >
       <body className="relative flex min-h-full flex-col text-black">
         <Providers>
-          <SiteFrame>{children}</SiteFrame>
+          <div className="flex min-h-full flex-1 flex-col">{children}</div>
         </Providers>
       </body>
     </html>

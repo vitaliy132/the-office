@@ -46,7 +46,7 @@ export function GreetingGate() {
               {nights.map((event) => (
                 <li
                   key={event.id}
-                  className="grid grid-cols-[3.15rem_minmax(0,1fr)_auto] items-baseline gap-x-3 lg:grid-cols-[3.4rem_minmax(0,1.15fr)_minmax(0,1.15fr)_auto] lg:gap-x-4"
+                  className="grid grid-cols-[3.15rem_minmax(0,1fr)] items-baseline gap-x-3 lg:grid-cols-[3.4rem_minmax(0,1.15fr)_minmax(0,1.15fr)] lg:gap-x-4"
                 >
                   <span className="tabular-nums">{gateDate(event.date)}</span>
                   <span className="min-w-0">
@@ -58,12 +58,6 @@ export function GreetingGate() {
                   <span className="hidden lg:block">
                     {event.venue}, {event.city}
                   </span>
-                  <Link
-                    href="/tickets"
-                    className="justify-self-end transition-opacity hover:opacity-60"
-                  >
-                    Tickets
-                  </Link>
                 </li>
               ))}
             </ul>
