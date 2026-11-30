@@ -36,11 +36,15 @@ function Field({
 export function TicketForm({
   night,
   nightId,
+  soldOut = false,
 }: {
   night: string | null;
   nightId: string | null;
+  soldOut?: boolean;
 }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "soldOut" | "duplicate">(
+    "idle",
+  );
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,7 +52,14 @@ export function TicketForm({
 
     setStatus("sending");
     const result = await submitTicket(new FormData(event.currentTarget));
-    setStatus(result.ok ? "sent" : "error");
+    if (result.ok) setStatus("sent");
+    else if ("soldOut" in result && result.soldOut) setStatus("soldOut");
+    else if ("duplicate" in result && result.duplicate) setStatus("duplicate");
+    else setStatus("error");
+  }
+
+  if (soldOut || status === "soldOut") {
+    return <p className="mt-8 font-mono text-[12px] tracking-[0.42em] uppercase">Sold out</p>;
   }
 
   if (status === "sent") {
@@ -75,6 +86,11 @@ export function TicketForm({
       <Field id="telephone" label="Telephone number" type="tel" autoComplete="tel" />
       {status === "error" ? (
         <p className="font-mono text-[11px] tracking-[0.18em] uppercase">Try again.</p>
+      ) : null}
+      {status === "duplicate" ? (
+        <p className="font-mono text-[11px] tracking-[0.18em] uppercase">
+          This number has already been used.
+        </p>
       ) : null}
       <button
         type="submit"

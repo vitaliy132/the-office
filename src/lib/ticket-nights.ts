@@ -3,6 +3,8 @@ export const ticketNights = {
   "file-002": "File #002",
 } as const;
 
+export const housePartyTicketLimit = 400;
+
 export type TicketNightId = keyof typeof ticketNights;
 
 export function isTicketNightId(value: string): value is TicketNightId {

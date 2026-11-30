@@ -60,15 +60,21 @@ function Signoff() {
   );
 }
 
-function BuyTickets({ night }: { night: string }) {
+function BuyTickets({ night, soldOut = false }: { night: string; soldOut?: boolean }) {
+  const className = "border border-white px-8 py-3 font-mono text-[11px] tracking-[0.28em] uppercase";
+
   return (
     <div className="mt-8 flex justify-center pb-4">
-      <Link
-        href={`/tickets?night=${night}`}
-        className="border border-white px-8 py-3 font-mono text-[11px] tracking-[0.28em] uppercase transition-colors duration-300 hover:bg-white hover:text-black"
-      >
-        Buy Tickets
-      </Link>
+      {soldOut ? (
+        <p className={className}>Sold out</p>
+      ) : (
+        <Link
+          href={`/tickets?night=${night}`}
+          className={`${className} transition-colors duration-300 hover:bg-white hover:text-black`}
+        >
+          Buy Tickets
+        </Link>
+      )}
     </div>
   );
 }
@@ -154,7 +160,7 @@ const rooms = [
   ["THE BASEMENT", "Techno / Hard Dance"],
 ] as const;
 
-export function EventsFeed() {
+export function EventsFeed({ housePartySoldOut = false }: { housePartySoldOut?: boolean }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const reduceMotion = useReducedMotion();
@@ -253,7 +259,7 @@ export function EventsFeed() {
           </Section>
 
           <Signoff />
-          <BuyTickets night="house-party-3" />
+          <BuyTickets night="house-party-3" soldOut={housePartySoldOut} />
         </FaxPage>
         ) : (
         <FaxPage page="Page 2" id="file-002">
