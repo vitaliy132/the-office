@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CornerHeader } from "@/components/CornerHeader";
+import { PastEvents } from "@/components/PastEvents";
 
 export const metadata: Metadata = {
   title: "The Office — Previous Events",
@@ -7,9 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function PreviousEventsPage() {
-  return (
-    <div className="min-h-svh bg-black text-white">
-      <CornerHeader currentHref="/previous-events" />
-    </div>
-  );
+  return <PastEvents />;
 }

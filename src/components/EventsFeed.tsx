@@ -134,10 +134,11 @@ export function EventsFeed() {
   };
 
   return (
-    <div className="flex h-svh min-h-0 flex-col overflow-hidden bg-black text-white">
+    <div className="min-h-svh bg-black text-white md:flex md:h-svh md:min-h-0 md:flex-col md:overflow-hidden">
       <CornerHeader currentHref="/events" />
-      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-1">
-        <div className="relative min-h-0 w-full">
+      <div className="flex flex-col md:grid md:min-h-0 md:flex-1 md:grid-cols-2 lg:grid-cols-[minmax(0,40rem)_minmax(0,1fr)]">
+        <div className="flex flex-col md:min-h-0 md:h-full">
+        <div className="md:relative md:min-h-0 md:flex-1">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={index}
@@ -150,7 +151,7 @@ export function EventsFeed() {
               duration: reduceMotion ? 0 : 0.7,
               ease: pageEase,
             }}
-            className="absolute inset-x-0 top-28 bottom-0 overflow-y-auto px-5 pb-4 md:top-40 md:pr-0 md:pl-10 lg:pl-[75px]"
+            className="px-5 pt-8 pb-2 md:absolute md:inset-0 md:overflow-y-auto md:px-0 md:pt-40 md:pr-0 md:pb-4 md:pl-10 lg:pl-[75px]"
             data-lenis-prevent
           >
         {index === 0 ? (
@@ -313,23 +314,7 @@ export function EventsFeed() {
         </AnimatePresence>
         </div>
 
-        <aside className="grid h-[34vh] w-full grid-rows-[minmax(0,1fr)] place-items-center px-6 md:h-full md:w-auto md:grid-rows-[7.5rem_minmax(0,1fr)] md:place-items-end md:px-0 md:pr-10 md:pb-4 md:pl-8 lg:pr-[75px] lg:pl-10">
-          <div className="relative col-start-1 row-start-1 h-full max-h-full w-auto max-w-full aspect-[4/5] md:col-start-1 md:row-start-2">
-            {posters.map((poster) => (
-              <Image
-                key={poster.src}
-                src={poster.src}
-                alt={poster.alt}
-                fill
-                sizes="(min-width: 768px) 42vw, 80vw"
-                className="object-contain object-center"
-              />
-            ))}
-          </div>
-        </aside>
-      </div>
-
-      <div className="flex h-16 shrink-0 items-center justify-center gap-6">
+        <div className="flex h-16 shrink-0 items-center justify-center gap-6 pb-6 md:pb-0">
         <button
           type="button"
           aria-label="Previous page"
@@ -351,6 +336,23 @@ export function EventsFeed() {
         >
           <Chevron direction="down" />
         </button>
+        </div>
+        </div>
+
+        <aside className="order-first px-5 pt-28 md:order-none md:flex md:h-full md:min-h-0 md:items-center md:px-8 md:pt-36 md:pb-8 lg:pr-[75px] lg:pl-10">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-lg md:mx-0 md:aspect-auto md:h-full md:max-h-full md:w-full md:max-w-none">
+            {posters.map((poster) => (
+              <Image
+                key={poster.src}
+                src={poster.src}
+                alt={poster.alt}
+                fill
+                sizes="(min-width: 1024px) 50vw, (min-width: 768px) 46vw, 90vw"
+                className="object-contain object-center"
+              />
+            ))}
+          </div>
+        </aside>
       </div>
     </div>
   );
