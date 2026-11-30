@@ -18,13 +18,13 @@ const guests = [
     src: "/portfolio/LB-THEOFFICE-0701.jpg",
     aspect: "aspect-[4/3]",
     phone: "w-[72%]",
-    desk: "md:top-[27%] md:left-[15%] md:z-10 md:w-[26%]",
+    desk: "md:top-[34%] md:left-[8%] md:w-[26%]",
   },
   {
     src: "/portfolio/LB-THEOFFICE-0456.jpg",
     aspect: "aspect-[4/3]",
     phone: "w-[92%]",
-    desk: "md:top-[32.5%] md:left-[46%] md:z-10 md:w-[28%]",
+    desk: "md:top-[38%] md:left-[50%] md:w-[28%]",
   },
   {
     src: "/portfolio/house-party-2-3.jpeg",

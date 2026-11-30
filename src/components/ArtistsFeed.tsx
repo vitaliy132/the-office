@@ -47,7 +47,7 @@ export function ArtistsFeed({ artists }: { artists: ArtistEntry[] }) {
                   alt=""
                   fill
                   sizes="(min-width: 768px) 40vw, 56vw"
-                  className="object-contain"
+                  className="object-contain grayscale"
                 />
               </div>
             </li>
