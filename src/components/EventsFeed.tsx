@@ -27,7 +27,7 @@ function Redaction({
 }) {
   return (
     <span
-      className={`inline-block h-[0.85em] bg-black align-[-0.05em] ${className}`}
+      className={`inline-block h-[0.85em] bg-white align-[-0.05em] ${className}`}
       role="img"
       aria-label={label}
     />
@@ -70,7 +70,7 @@ function FaxPage({
   return (
     <article
       id={id}
-      className="mx-auto w-full max-w-3xl border border-black bg-[#f3f0e7] px-4 py-4 text-black shadow-[0_24px_80px_rgba(0,0,0,0.45)] sm:px-6 sm:py-5"
+      className="w-full text-white"
     >
       <p className="text-center font-mono text-[9px] tracking-[0.42em] uppercase">
         {page}
@@ -136,13 +136,12 @@ export function EventsFeed() {
   };
 
   return (
-    <div className="flex min-h-svh flex-col bg-black text-white md:h-svh md:overflow-hidden">
+    <div className="flex h-svh min-h-0 flex-col overflow-hidden bg-black text-white">
       <CornerHeader currentHref="/events" />
-      <div className="h-28 shrink-0 md:h-44" />
+      <div className="h-28 shrink-0 md:h-40" />
 
-      <div className="grid min-h-0 flex-1 md:grid-cols-2">
-        <div className="flex h-[calc(100svh-7rem)] min-h-0 flex-col md:h-full">
-      <div className="relative min-h-0 flex-1">
+      <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_200px] md:grid-rows-1 md:gap-10 md:px-10 lg:grid-cols-[minmax(0,1fr)_220px] lg:px-[75px]">
+        <div className="relative min-h-0">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
             key={index}
@@ -155,7 +154,7 @@ export function EventsFeed() {
               duration: reduceMotion ? 0 : 0.7,
               ease: pageEase,
             }}
-            className="absolute inset-0 overflow-y-auto px-4 pb-6 sm:px-6"
+            className="absolute inset-0 overflow-y-auto px-5 pb-4 md:px-0"
             data-lenis-prevent
           >
         {index === 0 ? (
@@ -316,6 +315,21 @@ export function EventsFeed() {
         )}
           </motion.div>
         </AnimatePresence>
+        </div>
+
+        <aside className="flex items-end justify-center px-5 pt-3 pb-2 md:items-center md:px-0 md:py-0">
+          {posters.map((poster) => (
+            <Image
+              key={poster.src}
+              src={poster.src}
+              alt={poster.alt}
+              width={poster.width}
+              height={poster.height}
+              sizes="220px"
+              className="h-auto w-[132px] max-h-[22vh] object-contain md:w-full md:max-h-[min(100%,520px)]"
+            />
+          ))}
+        </aside>
       </div>
 
       <div className="flex h-16 shrink-0 items-center justify-center gap-6">
@@ -340,25 +354,6 @@ export function EventsFeed() {
         >
           <Chevron direction="down" />
         </button>
-      </div>
-        </div>
-
-        <aside
-          className="flex flex-col gap-4 px-4 pt-2 pb-10 md:min-h-0 md:overflow-y-auto md:px-6 md:pt-0 md:pr-8 md:pb-8"
-          data-lenis-prevent
-        >
-          {posters.map((poster) => (
-            <Image
-              key={poster.src}
-              src={poster.src}
-              alt={poster.alt}
-              width={poster.width}
-              height={poster.height}
-              sizes="(min-width: 768px) 46vw, 100vw"
-              className="h-auto w-full"
-            />
-          ))}
-        </aside>
       </div>
     </div>
   );
