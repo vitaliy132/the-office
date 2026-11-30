@@ -8,6 +8,13 @@ export type GateNight = {
 
 export const gateNights: GateNight[] = [
   {
+    id: "house-party-3",
+    title: "House Party 3.0",
+    date: "05/12/2026",
+    venue: "Hyde Park",
+    city: "Leeds",
+  },
+  {
     id: "house-party-2",
     title: "House Party 2.0",
     date: "07/02/2026",
