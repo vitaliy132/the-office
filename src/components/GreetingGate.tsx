@@ -24,7 +24,7 @@ export function GreetingGate() {
             fill
             priority
             sizes="(min-width: 640px) 50vw, 100vw"
-            className="object-cover object-[center_42%]"
+            className="object-cover object-[center_42%] grayscale"
           />
         </div>
 

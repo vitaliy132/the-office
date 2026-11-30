@@ -3,7 +3,7 @@ import { ArtistsFeed } from "@/components/ArtistsFeed";
 import { artists } from "@/lib/artists";
 
 export const metadata: Metadata = {
-  title: "The Office — Artists",
+  title: "The Office — Our Colleagues",
   description: "Artists, guests, and collaborators from The Office.",
 };
 

@@ -112,7 +112,7 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
       <div
         aria-hidden={!menuOpen}
         className={`fixed inset-0 z-[25] bg-black transition-opacity duration-[400ms] ease-linear motion-reduce:transition-none ${
-          menuOpen ? "opacity-[0.98]" : "pointer-events-none opacity-0"
+          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
       <Link
@@ -139,38 +139,38 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
         className="fixed top-5 right-5 z-30 md:top-[75px] md:right-[75px]"
       >
         <div className="flex items-start justify-end gap-5">
-          <ul className="text-right font-sans text-[12px] leading-6 uppercase md:text-[14px]">
+          <div className="text-right font-sans text-[12px] leading-6 uppercase md:text-[14px]">
             {currentLink ? (
-              <li>
-                <Link
-                  href={currentLink.href}
-                  aria-current="page"
-                  className="block opacity-100 transition-opacity duration-300 ease-linear"
-                >
-                  {currentLink.label}
-                </Link>
-              </li>
-            ) : null}
-            {otherLinks.map((link) => (
-              <li
-                key={link.href}
-                inert={menuOpen ? undefined : true}
-                className={`grid transition-[grid-template-rows] duration-[400ms] ease-[cubic-bezier(0.45,0,0.55,1)] motion-reduce:transition-none ${
-                  menuOpen ? "grid-rows-[1fr]" : "pointer-events-none grid-rows-[0fr]"
-                }`}
+              <Link
+                href={currentLink.href}
+                aria-current="page"
+                className="block whitespace-nowrap"
               >
-                <div className="min-h-0 overflow-hidden">
-                  <Link
-                    href={link.href}
-                    tabIndex={menuOpen ? 0 : -1}
-                    className="block opacity-20 transition-opacity duration-300 ease-linear hover:opacity-100"
-                  >
-                    {link.label}
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
+                {currentLink.label}
+              </Link>
+            ) : null}
+            <ul className="max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain md:max-h-[calc(100svh-123px)]">
+              {otherLinks.map((link) => (
+                <li
+                  key={link.href}
+                  inert={menuOpen ? undefined : true}
+                  className={`grid transition-[grid-template-rows] duration-[400ms] ease-[cubic-bezier(0.45,0,0.55,1)] motion-reduce:transition-none ${
+                    menuOpen ? "grid-rows-[1fr]" : "pointer-events-none grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <Link
+                      href={link.href}
+                      tabIndex={menuOpen ? 0 : -1}
+                      className="block whitespace-nowrap opacity-100 transition-opacity duration-300 ease-linear hover:opacity-100 focus-visible:opacity-100 [@media(hover:hover)]:opacity-20"
+                    >
+                      {link.label}
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}

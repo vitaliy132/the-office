@@ -18,7 +18,10 @@ export default function AboutPage() {
         </div>
 
         <div className="flex flex-col sm:h-full sm:min-h-0 sm:pt-28 lg:pt-36">
-          <div className="overflow-y-auto px-5 py-8 sm:min-h-0 sm:flex-1 sm:px-8 sm:py-0 sm:pb-10 lg:px-12">
+          <div
+            className="overflow-y-auto overscroll-contain px-5 py-8 sm:min-h-0 sm:flex-1 sm:px-8 sm:py-0 sm:pb-10 lg:px-12"
+            data-lenis-prevent
+          >
           <p className="max-w-[16em] text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.05] tracking-[-0.03em] uppercase">
             Leeds-born DJ collective and events company
           </p>

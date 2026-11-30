@@ -38,17 +38,22 @@ export function ArtistsFeed({ artists }: { artists: ArtistEntry[] }) {
                 {artist.name}
               </button>
               <div
-                className="pointer-events-none fixed top-28 bottom-28 left-5 z-0 w-[56%] transition-opacity duration-300 ease-linear md:top-[10%] md:bottom-auto md:left-[30%] md:h-[80%] md:w-[40%]"
+                className="pointer-events-none fixed top-28 bottom-28 left-5 z-0 flex w-[56%] flex-col transition-opacity duration-300 ease-linear md:top-[10%] md:bottom-auto md:left-[30%] md:h-[80%] md:w-[40%]"
                 style={{ opacity: active ? 1 : 0 }}
                 aria-hidden={!active}
               >
-                <Image
-                  src={artist.image}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 40vw, 56vw"
-                  className="object-contain grayscale"
-                />
+                <div className="relative min-h-0 flex-1">
+                  <Image
+                    src={artist.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 40vw, 56vw"
+                    className="object-contain object-bottom grayscale"
+                  />
+                </div>
+                <p className="mt-3 shrink-0 text-center font-sans text-[12px] tracking-[0.18em] uppercase">
+                  DJ/Producer
+                </p>
               </div>
             </li>
           );

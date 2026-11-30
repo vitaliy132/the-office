@@ -1,21 +1,4 @@
-"use client";
-
-import type { FormEvent } from "react";
 import { WorshipPanel } from "@/components/WorshipPanel";
-
-function submitToInbox(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const name = String(data.get("name") ?? "").trim();
-  const email = String(data.get("email") ?? "").trim();
-  const message = String(data.get("message") ?? "").trim();
-  const body = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
-  const subject = name ? `Booking from ${name}` : "Booking enquiry";
-  window.location.href = `mailto:info@theofficesoundz.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
-const fieldClass =
-  "mt-2 w-full border-b border-white bg-transparent py-2 text-base text-white outline-none placeholder:text-white/40";
 
 export default function ContactPage() {
   return (
@@ -50,42 +33,6 @@ export default function ContactPage() {
             WhatsApp
           </a>
         </p>
-
-        <form className="mt-8 space-y-5" onSubmit={submitToInbox}>
-          <label className="block uppercase">
-            Name
-            <input
-              type="text"
-              name="name"
-              placeholder="Your name"
-              className={fieldClass}
-            />
-          </label>
-          <label className="block uppercase">
-            Email
-            <input
-              type="email"
-              name="email"
-              placeholder="you@example.com"
-              className={fieldClass}
-            />
-          </label>
-          <label className="block uppercase">
-            Message
-            <textarea
-              name="message"
-              rows={5}
-              placeholder="Tell us about your booking or ideas"
-              className={`${fieldClass} resize-none`}
-            />
-          </label>
-          <button
-            type="submit"
-            className="border border-white px-[2em] py-[10px] leading-[2.5em] uppercase transition-colors duration-300 ease-linear hover:bg-white hover:text-black"
-          >
-            Send message
-          </button>
-        </form>
       </div>
     </WorshipPanel>
   );

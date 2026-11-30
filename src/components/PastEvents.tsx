@@ -97,7 +97,7 @@ export function PastEvents() {
                       alt={`${active.title} at The Office`}
                       fill
                       sizes="(min-width: 768px) 40vw, 70vw"
-                      className="object-cover"
+                      className="object-cover grayscale"
                     />
                   </li>
                 ))}
