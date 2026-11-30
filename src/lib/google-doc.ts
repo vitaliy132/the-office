@@ -9,7 +9,7 @@ export type TicketEntry = {
   telephone: string;
 };
 
-const fieldLabels = ["First name", "Last name", "Email", "Telephone"] as const;
+const fieldLabels = ["Submitted", "First name", "Last name", "Email", "Telephone"] as const;
 
 export function parseTicketEntry(formData: FormData): TicketEntry | null {
   const firstName = field(formData.get("first-name"), 80);
@@ -36,18 +36,23 @@ export function parseTicketEntry(formData: FormData): TicketEntry | null {
 
 export function buildTicketBlock(entry: TicketEntry, submittedAt: Date) {
   const heading = `${entry.night}\n`;
-  const when = `${formatLondon(submittedAt)}\n\n`;
+  const values = [
+    formatLondon(submittedAt),
+    entry.firstName,
+    entry.lastName,
+    entry.email,
+    entry.telephone,
+  ];
   const width = Math.max(...fieldLabels.map((label) => label.length));
-  const values = [entry.firstName, entry.lastName, entry.email, entry.telephone];
-  let body = "";
+  let body = "\n";
   const bold = fieldLabels.map((label, index) => {
-    const start = heading.length + when.length + body.length;
+    const start = heading.length + body.length;
     body += `${label.padEnd(width)}  ${values[index]}\n`;
     return { start, end: start + label.length };
   });
 
   return {
-    text: `${heading}${when}${body}\n`,
+    text: `${heading}${body}\n`,
     headingLength: heading.length,
     bold,
   };
@@ -112,7 +117,7 @@ function field(value: FormDataEntryValue | null, max: number) {
   return cleaned;
 }
 
-function formatLondon(date: Date) {
+export function formatLondon(date: Date) {
   return new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/London",
     weekday: "long",
