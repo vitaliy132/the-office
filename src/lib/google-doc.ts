@@ -1,4 +1,5 @@
 import { google } from "googleapis";
+import { isValidEmail } from "./email";
 import { isTicketNightId, ticketNights } from "./ticket-nights";
 
 export type TicketEntry = {
@@ -19,7 +20,7 @@ export function parseTicketEntry(formData: FormData): TicketEntry | null {
   const nightRaw = field(formData.get("night"), 40) ?? "";
 
   if (!firstName || !lastName || !email || !telephone) return null;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
+  if (!isValidEmail(email)) return null;
   if (telephone.replace(/\D/g, "").length < 7) return null;
 
   const night =

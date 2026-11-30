@@ -2,11 +2,23 @@ import { google } from "googleapis";
 import { formatLondon, type TicketEntry } from "./google-doc";
 import { ticketNights } from "./ticket-nights";
 
-const headers = ["Submitted", "Night", "First name", "Last name", "Email", "Telephone"] as const;
+const headers = ["Submitted", "Time", "Night", "First name", "Last name", "Email", "Telephone"] as const;
+const nightColumn = headers.indexOf("Night");
+const telephoneColumn = headers.indexOf("Telephone");
+
+function formatLondonTime(date: Date) {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(date);
+}
 
 export function ticketSheetRow(entry: TicketEntry, submittedAt: Date) {
   return [
     formatLondon(submittedAt),
+    formatLondonTime(submittedAt),
     entry.night,
     entry.firstName,
     entry.lastName,
@@ -24,19 +36,19 @@ export function telephoneKey(value: string) {
 
 export function countHousePartyRows(rows: string[][]) {
   const night = ticketNights["house-party-3"];
-  return rows.filter((row) => row[1] === night).length;
+  return rows.filter((row) => row[nightColumn] === night).length;
 }
 
 export function telephoneAlreadyUsed(rows: string[][], telephone: string) {
   const key = telephoneKey(telephone);
-  return rows.some((row) => telephoneKey(row[5] ?? "") === key);
+  return rows.some((row) => telephoneKey(row[telephoneColumn] ?? "") === key);
 }
 
 export async function readTicketSheet() {
   const sheet = await openSheet();
   const current = await sheet.sheets.spreadsheets.values.get({
     spreadsheetId: sheet.spreadsheetId,
-    range: sheetRange(sheet.title, "A:F"),
+    range: sheetRange(sheet.title, `A:${lastColumn()}`),
   });
   const rows = (current.data.values ?? []).map((row) => row.map((cell) => String(cell ?? "")));
 
@@ -93,7 +105,7 @@ export async function appendTicketRow(
 
   const appended = await sheets.spreadsheets.values.append({
     spreadsheetId,
-    range: sheetRange(title, "A:F"),
+    range: sheetRange(title, `A:${lastColumn()}`),
     valueInputOption: "RAW",
     insertDataOption: "INSERT_ROWS",
     requestBody: { values: [ticketSheetRow(entry, submittedAt)] },
@@ -122,6 +134,10 @@ export async function appendTicketRow(
       },
     });
   }
+}
+
+function lastColumn() {
+  return String.fromCharCode(64 + headers.length);
 }
 
 function sheetRange(title: string, cells: string) {

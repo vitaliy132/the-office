@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { submitTicket } from "@/app/tickets/actions";
+import { isValidEmail } from "@/lib/email";
 
 const labelClass = "font-mono text-[11px] tracking-[0.28em] uppercase";
 const inputClass =
@@ -42,19 +43,27 @@ export function TicketForm({
   nightId: string | null;
   soldOut?: boolean;
 }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error" | "soldOut" | "duplicate">(
-    "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "error" | "soldOut" | "duplicate" | "invalidEmail"
+  >("idle");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "sending") return;
 
+    const formData = new FormData(event.currentTarget);
+    const email = formData.get("email");
+    if (typeof email !== "string" || !isValidEmail(email.trim())) {
+      setStatus("invalidEmail");
+      return;
+    }
+
     setStatus("sending");
-    const result = await submitTicket(new FormData(event.currentTarget));
+    const result = await submitTicket(formData);
     if (result.ok) setStatus("sent");
     else if ("soldOut" in result && result.soldOut) setStatus("soldOut");
     else if ("duplicate" in result && result.duplicate) setStatus("duplicate");
+    else if ("invalidEmail" in result && result.invalidEmail) setStatus("invalidEmail");
     else setStatus("error");
   }
 
@@ -90,6 +99,11 @@ export function TicketForm({
       {status === "duplicate" ? (
         <p className="font-mono text-[11px] tracking-[0.18em] uppercase">
           This number has already been used.
+        </p>
+      ) : null}
+      {status === "invalidEmail" ? (
+        <p className="font-mono text-[11px] tracking-[0.18em] uppercase">
+          Use a valid email address.
         </p>
       ) : null}
       <button
