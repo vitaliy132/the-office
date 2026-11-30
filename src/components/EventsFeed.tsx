@@ -59,6 +59,19 @@ function Signoff() {
   );
 }
 
+function BuyTickets() {
+  return (
+    <div className="mt-8 flex justify-center pb-4">
+      <button
+        type="button"
+        className="border border-white px-8 py-3 font-mono text-[11px] tracking-[0.28em] uppercase transition-colors duration-300 hover:bg-white hover:text-black"
+      >
+        Buy Tickets
+      </button>
+    </div>
+  );
+}
+
 function FaxPage({
   page,
   id,
@@ -239,6 +252,7 @@ export function EventsFeed() {
           </Section>
 
           <Signoff />
+          <BuyTickets />
         </FaxPage>
         ) : (
         <FaxPage page="Page 2" id="file-002">
@@ -327,6 +341,7 @@ export function EventsFeed() {
           </Section>
 
           <Signoff />
+          <BuyTickets />
         </FaxPage>
         )}
           </motion.div>
