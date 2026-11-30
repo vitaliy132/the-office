@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CornerHeader } from "@/components/CornerHeader";
 import { LogoMark } from "@/components/LogoMark";
@@ -59,15 +60,15 @@ function Signoff() {
   );
 }
 
-function BuyTickets() {
+function BuyTickets({ night }: { night: string }) {
   return (
     <div className="mt-8 flex justify-center pb-4">
-      <button
-        type="button"
+      <Link
+        href={`/tickets?night=${night}`}
         className="border border-white px-8 py-3 font-mono text-[11px] tracking-[0.28em] uppercase transition-colors duration-300 hover:bg-white hover:text-black"
       >
         Buy Tickets
-      </button>
+      </Link>
     </div>
   );
 }
@@ -252,7 +253,7 @@ export function EventsFeed() {
           </Section>
 
           <Signoff />
-          <BuyTickets />
+          <BuyTickets night="house-party-3" />
         </FaxPage>
         ) : (
         <FaxPage page="Page 2" id="file-002">
@@ -341,7 +342,7 @@ export function EventsFeed() {
           </Section>
 
           <Signoff />
-          <BuyTickets />
+          <BuyTickets night="file-002" />
         </FaxPage>
         )}
           </motion.div>

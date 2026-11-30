@@ -7,7 +7,25 @@ import { navLinks } from "@/lib/nav";
 
 const menuRow = 24;
 const menuGap = 24;
-const textTags = new Set(["P", "H1", "H2", "H3", "LI", "SPAN", "BUTTON"]);
+const textTags = new Set([
+  "P",
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H6",
+  "LI",
+  "SPAN",
+  "A",
+  "BUTTON",
+  "LABEL",
+  "LEGEND",
+  "INPUT",
+  "TEXTAREA",
+  "SELECT",
+  "FORM",
+]);
 
 function textCoversLogo(logo: HTMLElement) {
   const rect = logo.getBoundingClientRect();
@@ -29,7 +47,18 @@ function textCoversLogo(logo: HTMLElement) {
 
       const tag = node.tagName;
       if (!textTags.has(tag)) return false;
-      if (tag === "P" || tag === "H1" || tag === "H2" || tag === "H3") return true;
+      if (
+        tag === "P" ||
+        tag.startsWith("H") ||
+        tag === "LABEL" ||
+        tag === "LEGEND" ||
+        tag === "FORM" ||
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT"
+      ) {
+        return true;
+      }
       if (node.querySelector("img, picture, video")) {
         const ownText = Array.from(node.childNodes).some(
           (child) => child.nodeType === Node.TEXT_NODE && child.textContent?.trim(),
