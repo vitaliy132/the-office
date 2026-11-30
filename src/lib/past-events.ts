@@ -16,9 +16,9 @@ export const pastEvents: PastEvent[] = [
     title: "House Party 2.0",
     poster: "/events/house-party-2.png",
     photos: [
-      { src: "/portfolio/WhatsApp Image 2026-05-14 at 16.42.31.jpeg", tall: false },
-      { src: "/portfolio/WhatsApp Image 2026-05-14 at 16.42.34 (1).jpeg", tall: false },
-      { src: "/portfolio/WhatsApp Image 2026-05-14 at 16.42.41.jpeg", tall: true },
+      { src: "/portfolio/house-party-2-1.jpeg", tall: false },
+      { src: "/portfolio/house-party-2-2.jpeg", tall: false },
+      { src: "/portfolio/house-party-2-3.jpeg", tall: true },
     ],
   },
   {

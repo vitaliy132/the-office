@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CornerHeader } from "@/components/CornerHeader";
 
-const copy = "font-mono text-[10px] leading-[1.35]";
+const copy = "font-mono text-[12px] leading-[1.35] md:text-[10px]";
 
 function Rule({ glyph }: { glyph: "=" | "-" }) {
   return (
@@ -107,12 +107,10 @@ function Chevron({ direction }: { direction: "up" | "down" }) {
   );
 }
 
-const posters = [
-  {
-    src: "/events/WhatsApp Image 2026-11-30 at 18.02.59.jpeg",
-    alt: "The Office presents House Party 3.0 at Hyde Park, Saturday 5th December",
-  },
-] as const;
+const poster = {
+  src: "/events/house-party-3.jpeg",
+  alt: "The Office presents House Party 3.0 at Hyde Park, Saturday 5th December",
+};
 
 const rooms = [
   ["THE OFFICE", "Drum and Bass"],
@@ -341,16 +339,13 @@ export function EventsFeed() {
 
         <aside className="order-first px-5 pt-28 md:order-none md:flex md:h-full md:min-h-0 md:items-center md:px-8 md:pt-36 md:pb-8 lg:pr-[75px] lg:pl-10">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-lg md:mx-0 md:aspect-auto md:h-full md:max-h-full md:w-full md:max-w-none">
-            {posters.map((poster) => (
-              <Image
-                key={poster.src}
-                src={poster.src}
-                alt={poster.alt}
-                fill
-                sizes="(min-width: 1024px) 50vw, (min-width: 768px) 46vw, 90vw"
-                className="object-contain object-center"
-              />
-            ))}
+            <Image
+              src={poster.src}
+              alt={poster.alt}
+              fill
+              sizes="(min-width: 1024px) 50vw, (min-width: 768px) 46vw, 90vw"
+              className="object-contain object-center"
+            />
           </div>
         </aside>
       </div>

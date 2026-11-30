@@ -3,9 +3,6 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
-import { ensureGsap, gsap, ScrollTrigger } from "@/lib/gsap";
-
-ensureGsap();
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -25,16 +22,16 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       touchMultiplier: 1.35,
     });
     lenisRef.current = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
 
-    const ticker = (time: number) => {
-      lenis.raf(time * 1000);
+    let frame = 0;
+    const loop = (time: number) => {
+      lenis.raf(time);
+      frame = requestAnimationFrame(loop);
     };
-    gsap.ticker.add(ticker);
-    gsap.ticker.lagSmoothing(0);
+    frame = requestAnimationFrame(loop);
 
     return () => {
-      gsap.ticker.remove(ticker);
+      cancelAnimationFrame(frame);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -42,7 +39,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     lenisRef.current?.scrollTo(0, { immediate: true });
-    ScrollTrigger.refresh();
   }, [pathname]);
 
   return <>{children}</>;

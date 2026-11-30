@@ -15,7 +15,7 @@ function submitToInbox(event: FormEvent<HTMLFormElement>) {
 }
 
 const fieldClass =
-  "mt-2 w-full border-b border-white bg-transparent py-2 text-[10px] text-white outline-none placeholder:text-white/40";
+  "mt-2 w-full border-b border-white bg-transparent py-2 text-base text-white outline-none placeholder:text-white/40";
 
 export default function ContactPage() {
   return (

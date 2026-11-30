@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LogoMark } from "@/components/LogoMark";
-import { upcomingEvents } from "@/lib/events";
+import { gateNights } from "@/lib/events";
 
 function gateDate(date: string) {
   const [day, month] = date.split("/");
@@ -10,12 +10,9 @@ function gateDate(date: string) {
 }
 
 export function GreetingGate() {
-  const nights = upcomingEvents.filter((event) => !event.announce);
-
   return (
     <section className="relative bg-white text-black sm:h-svh sm:overflow-hidden">
       <LogoMark
-        size="custom"
         priority
         className="absolute top-5 left-5 z-10 h-[64px] w-auto sm:top-8 sm:left-8 sm:h-[72px] lg:top-[75px] lg:left-[75px] lg:h-[80px]"
       />
@@ -43,7 +40,7 @@ export function GreetingGate() {
 
           <div className="mt-auto pt-8 lg:pt-12">
             <ul className="flex flex-col gap-[0.7rem] font-sans text-[13px] leading-none text-black sm:text-sm">
-              {nights.map((event) => (
+              {gateNights.map((event) => (
                 <li
                   key={event.id}
                   className="grid grid-cols-[3.15rem_minmax(0,1fr)] items-baseline gap-x-3 lg:grid-cols-[3.4rem_minmax(0,1.15fr)_minmax(0,1.15fr)] lg:gap-x-4"

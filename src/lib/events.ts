@@ -1,21 +1,12 @@
-export type EventItem = {
+export type GateNight = {
   id: string;
   title: string;
   date: string;
   venue: string;
   city: string;
-  announce?: boolean;
 };
 
-export const upcomingEvents: EventItem[] = [
-  {
-    id: "announce",
-    title: "To be announced...",
-    date: "Soon",
-    venue: "The Office",
-    city: "Leeds",
-    announce: true,
-  },
+export const gateNights: GateNight[] = [
   {
     id: "house-party-2",
     title: "House Party 2.0",

@@ -38,7 +38,7 @@ export function ArtistsFeed({ artists }: { artists: ArtistEntry[] }) {
                 {artist.name}
               </button>
               <div
-                className="pointer-events-none fixed top-[10%] left-[30%] z-0 h-[80%] w-[40%] transition-opacity duration-300 ease-linear"
+                className="pointer-events-none fixed top-28 bottom-28 left-5 z-0 w-[56%] transition-opacity duration-300 ease-linear md:top-[10%] md:bottom-auto md:left-[30%] md:h-[80%] md:w-[40%]"
                 style={{ opacity: active ? 1 : 0 }}
                 aria-hidden={!active}
               >
@@ -46,7 +46,7 @@ export function ArtistsFeed({ artists }: { artists: ArtistEntry[] }) {
                   src={artist.image}
                   alt=""
                   fill
-                  sizes="40vw"
+                  sizes="(min-width: 768px) 40vw, 56vw"
                   className="object-contain"
                 />
               </div>

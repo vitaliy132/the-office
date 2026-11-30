@@ -1,52 +1,80 @@
 import Image from "next/image";
-import { WorshipPanel } from "@/components/WorshipPanel";
+import { CornerHeader } from "@/components/CornerHeader";
 
-const portfolioItems = [
-  { id: 1, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-8400.jpg", tall: true },
-  { id: 11, title: "House Party", meta: "Secret Location, Leeds 2026", image: "/portfolio/LB-THEOFFICE-0397.jpg", tall: false },
-  { id: 17, title: "House Party 2.0", meta: "Secret Location, Leeds 2026", image: "/portfolio/WhatsApp Image 2026-05-14 at 16.42.31.jpeg", tall: false },
-  { id: 2, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-8402.jpg", tall: false },
-  { id: 12, title: "House Party", meta: "Secret Location, Leeds 2026", image: "/portfolio/LB-THEOFFICE-0456.jpg", tall: false },
-  { id: 3, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-8618-2.jpg", tall: false },
-  { id: 18, title: "House Party 2.0", meta: "Secret Location, Leeds 2026", image: "/portfolio/WhatsApp Image 2026-05-14 at 16.42.34 (1).jpeg", tall: false },
-  { id: 4, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-8678.jpg", tall: true },
-  { id: 13, title: "House Party", meta: "Secret Location, Leeds 2026", image: "/portfolio/LB-THEOFFICE-0491.jpg", tall: true },
-  { id: 5, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-8887.jpg", tall: false },
-  { id: 14, title: "House Party", meta: "Secret Location, Leeds 2026", image: "/portfolio/LB-THEOFFICE-0518.jpg", tall: false },
-  { id: 6, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-8941-2.jpg", tall: false },
-  { id: 19, title: "House Party 2.0", meta: "Secret Location, Leeds 2026", image: "/portfolio/WhatsApp Image 2026-05-14 at 16.42.41.jpeg", tall: true },
-  { id: 7, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-8941.jpg", tall: true },
-  { id: 15, title: "House Party", meta: "Secret Location, Leeds 2026", image: "/portfolio/LB-THEOFFICE-0701.jpg", tall: false },
-  { id: 8, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-8978.jpg", tall: false },
-  { id: 16, title: "House Party", meta: "Secret Location, Leeds 2026", image: "/portfolio/LB-THEOFFICE-0751.jpg", tall: true },
-  { id: 9, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-9014.jpg", tall: false },
-  { id: 10, title: "File #001", meta: "Freedom Mills, Leeds - 2025", image: "/portfolio/LB-FreedomMillsTheOffice-9161.jpg", tall: true },
+const guests = [
+  {
+    src: "/portfolio/LB-THEOFFICE-0397.jpg",
+    aspect: "aspect-[3/4]",
+    phone: "w-[58%]",
+    desk: "md:top-[14%] md:left-[5%] md:w-[22%]",
+  },
+  {
+    src: "/portfolio/LB-THEOFFICE-0751.jpg",
+    aspect: "aspect-[4/5]",
+    phone: "ml-auto w-[86%]",
+    desk: "md:top-[12%] md:left-[54%] md:w-[34%]",
+  },
+  {
+    src: "/portfolio/LB-THEOFFICE-0701.jpg",
+    aspect: "aspect-[4/3]",
+    phone: "w-[72%]",
+    desk: "md:top-[27%] md:left-[15%] md:z-10 md:w-[26%]",
+  },
+  {
+    src: "/portfolio/LB-THEOFFICE-0456.jpg",
+    aspect: "aspect-[4/3]",
+    phone: "w-[92%]",
+    desk: "md:top-[32.5%] md:left-[46%] md:z-10 md:w-[28%]",
+  },
+  {
+    src: "/portfolio/house-party-2-3.jpeg",
+    aspect: "aspect-[4/3]",
+    phone: "ml-auto w-[68%]",
+    desk: "md:top-[48%] md:left-[6%] md:w-[30%]",
+  },
+  {
+    src: "/portfolio/LB-THEOFFICE-0491.jpg",
+    aspect: "aspect-[3/4]",
+    phone: "w-[50%]",
+    desk: "md:top-[50%] md:left-[64%] md:w-[20%]",
+  },
+  {
+    src: "/portfolio/house-party-2-1.jpeg",
+    aspect: "aspect-[5/4]",
+    phone: "ml-[18%] w-[70%]",
+    desk: "md:top-[68%] md:left-[18%] md:w-[24%]",
+  },
+  {
+    src: "/portfolio/LB-FreedomMillsTheOffice-8678.jpg",
+    aspect: "aspect-[3/2]",
+    phone: "ml-auto w-[88%]",
+    desk: "md:top-[82%] md:left-[42%] md:w-[34%]",
+  },
 ];
 
 export default function PortfolioPage() {
   return (
-    <WorshipPanel currentHref="/portfolio">
-      <ul className="flex flex-col gap-[10px] px-[10px] pb-2">
-        {portfolioItems.map((project) => (
-          <li key={project.id}>
-            <div
-              className={`relative w-full ${project.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
-            >
+    <section className="relative min-h-svh bg-black text-white">
+      <CornerHeader currentHref="/portfolio" />
+      <ul className="relative flex flex-col gap-10 px-5 pt-24 pb-16 md:block md:h-[185vw] md:px-0 md:pt-0 md:pb-0">
+        {guests.map((photo, index) => (
+          <li
+            key={photo.src}
+            className={`relative md:absolute md:ml-0 ${photo.phone} ${photo.desk}`}
+          >
+            <div className={`relative ${photo.aspect}`}>
               <Image
-                src={project.image}
-                alt={project.title}
+                src={photo.src}
+                alt="Guests at The Office"
                 fill
-                sizes="(min-width: 768px) 55vw, 100vw"
+                priority={index < 2}
+                sizes="(min-width: 768px) 34vw, 92vw"
                 className="object-cover"
               />
             </div>
-            <p className="mt-[10px] text-[14px] leading-none uppercase">
-              {project.title}
-            </p>
-            <p className="mt-1 text-[10px] leading-none">{project.meta}</p>
           </li>
         ))}
       </ul>
-    </WorshipPanel>
+    </section>
   );
 }

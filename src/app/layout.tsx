@@ -56,9 +56,7 @@ export default function RootLayout({
       className={`${neueMontreal.variable} ${neueMontreal.className} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col text-black">
-        <Providers>
-          <div className="flex min-h-full flex-1 flex-col">{children}</div>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

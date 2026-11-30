@@ -15,10 +15,6 @@ html {
   color: var(--foreground);
 }
 
-html.intro-locked {
-  overflow: hidden;
-}
-
 body {
   min-height: 100%;
   color: #000;

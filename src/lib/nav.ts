@@ -7,18 +7,3 @@ export const navLinks = [
   { href: "/portfolio", label: "Portfolio" },
   { href: "/contact", label: "Contact" },
 ] as const;
-
-export const bareRoutes = [
-  "/",
-  "/home",
-  "/about",
-  "/events",
-  "/previous-events",
-  "/artists",
-  "/portfolio",
-  "/contact",
-] as const;
-
-export function isBareRoute(pathname: string) {
-  return bareRoutes.some((route) => route === pathname);
-}

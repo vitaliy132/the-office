@@ -52,10 +52,9 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
         className="fixed top-5 left-5 z-30 md:top-[75px] md:left-[75px]"
       >
         <LogoMark
-          size="custom"
           priority
           alt=""
-          className="h-[80px] w-auto"
+          className="h-12 w-auto md:h-[80px]"
         />
       </Link>
 
@@ -64,7 +63,7 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
         className="fixed top-5 right-5 z-30 md:top-[75px] md:right-[75px]"
       >
         <div className="flex items-start justify-end gap-5">
-          <ul className="text-right font-sans text-[14px] leading-6 uppercase">
+          <ul className="text-right font-sans text-[12px] leading-6 uppercase md:text-[14px]">
             {currentLink ? (
               <li>
                 <Link
@@ -101,8 +100,9 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="relative mt-[3px] h-[18px] w-[30px] shrink-0"
+            className="relative mt-[-10px] mr-[-7px] h-11 w-11 shrink-0"
           >
+            <span className="absolute top-[13px] right-[7px] h-[18px] w-[30px]">
             <span
               className={`absolute right-0 h-0.5 bg-white transition-all duration-500 ease-in-out motion-reduce:transition-none ${
                 menuOpen
@@ -122,6 +122,7 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
                   : "top-4 w-3/5"
               }`}
             />
+            </span>
           </button>
         </div>
       </div>

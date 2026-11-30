@@ -88,23 +88,22 @@ export function HomeMenu() {
   };
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center bg-white text-black">
-      <div className="flex w-[min(80%,42rem)] flex-col items-center gap-8 md:w-auto md:flex-row md:items-center md:gap-0">
+    <div className="flex min-h-svh w-full flex-col overflow-y-auto bg-white text-black">
+      <div className="m-auto flex w-[min(80%,42rem)] flex-col items-center gap-8 px-5 py-8 md:w-auto md:flex-row md:items-center md:gap-0 md:px-0 md:py-0">
         <Link href="/" aria-label="The Office" className="shrink-0">
           <LogoMark
-            size="custom"
             priority
             alt=""
             className="h-24 w-auto brightness-0 md:h-32"
           />
         </Link>
 
-        <ul className="flex flex-col items-center gap-3 md:hidden">
+        <ul className="flex flex-col items-center gap-1 md:hidden">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="block text-center font-sans text-[22px] leading-none uppercase transition-opacity duration-300 ease-linear hover:opacity-20"
+                className="block py-2 text-center font-sans text-[22px] leading-none uppercase transition-opacity duration-300 ease-linear hover:opacity-20"
               >
                 {link.label}
               </Link>
