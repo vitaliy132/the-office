@@ -22,36 +22,39 @@ export function telephoneKey(value: string) {
   return digits;
 }
 
-export async function telephoneAlreadyUsed(telephone: string) {
-  const { sheets, spreadsheetId, title } = await openSheet();
-  const current = await sheets.spreadsheets.values.get({
-    spreadsheetId,
-    range: sheetRange(title, "F:F"),
-  });
-  const key = telephoneKey(telephone);
+export function countHousePartyRows(rows: string[][]) {
+  const night = ticketNights["house-party-3"];
+  return rows.filter((row) => row[1] === night).length;
+}
 
-  return (current.data.values ?? []).some((row) => telephoneKey(String(row[0] ?? "")) === key);
+export function telephoneAlreadyUsed(rows: string[][], telephone: string) {
+  const key = telephoneKey(telephone);
+  return rows.some((row) => telephoneKey(row[5] ?? "") === key);
+}
+
+export async function readTicketSheet() {
+  const sheet = await openSheet();
+  const current = await sheet.sheets.spreadsheets.values.get({
+    spreadsheetId: sheet.spreadsheetId,
+    range: sheetRange(sheet.title, "A:F"),
+  });
+  const rows = (current.data.values ?? []).map((row) => row.map((cell) => String(cell ?? "")));
+
+  return { ...sheet, rows };
 }
 
 export async function countHousePartyTickets() {
-  const { sheets, spreadsheetId, title } = await openSheet();
-  const current = await sheets.spreadsheets.values.get({
-    spreadsheetId,
-    range: sheetRange(title, "B:B"),
-  });
-  const night = ticketNights["house-party-3"];
-
-  return (current.data.values ?? []).filter((row) => row[0] === night).length;
+  const { rows } = await readTicketSheet();
+  return countHousePartyRows(rows);
 }
 
-export async function appendTicketRow(entry: TicketEntry, submittedAt = new Date()) {
-  const { sheets, spreadsheetId, sheetId, title } = await openSheet();
-
-  const current = await sheets.spreadsheets.values.get({
-    spreadsheetId,
-    range: sheetRange(title, "A1:F1"),
-  });
-  const header = current.data.values?.[0] ?? [];
+export async function appendTicketRow(
+  entry: TicketEntry,
+  submittedAt: Date,
+  sheet: Awaited<ReturnType<typeof readTicketSheet>>,
+) {
+  const { sheets, spreadsheetId, sheetId, title, rows } = sheet;
+  const header = rows[0] ?? [];
   const headerReady = headers.every((label, index) => header[index] === label);
 
   if (!headerReady) {

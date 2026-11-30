@@ -72,7 +72,7 @@ function BuyTickets({ night, soldOut = false }: { night: string; soldOut?: boole
           href={`/tickets?night=${night}`}
           className={`${className} transition-colors duration-300 hover:bg-white hover:text-black`}
         >
-          Buy Tickets
+          Get Tickets
         </Link>
       )}
     </div>
