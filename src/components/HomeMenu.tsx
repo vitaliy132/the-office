@@ -88,14 +88,14 @@ export function HomeMenu() {
   };
 
   return (
-    <div className="flex min-h-svh w-full items-center justify-center bg-black text-white">
+    <div className="flex min-h-svh w-full items-center justify-center bg-white text-black">
       <div className="flex w-[min(80%,42rem)] flex-col items-center gap-8 md:w-auto md:flex-row md:items-center md:gap-0">
         <Link href="/" aria-label="The Office" className="shrink-0">
           <LogoMark
             size="custom"
             priority
             alt=""
-            className="h-24 w-auto md:h-32"
+            className="h-24 w-auto brightness-0 md:h-32"
           />
         </Link>
 
@@ -120,7 +120,7 @@ export function HomeMenu() {
             type="button"
             aria-label="Previous tab"
             onClick={() => move(-1)}
-            className="absolute top-[-22.5px] left-1/2 -translate-x-1/2 text-white transition-opacity duration-300 ease-linear hover:opacity-20"
+            className="absolute top-[-22.5px] left-1/2 -translate-x-1/2 text-black transition-opacity duration-300 ease-linear hover:opacity-20"
           >
             <Caret direction="up" />
           </button>
@@ -151,7 +151,7 @@ export function HomeMenu() {
             type="button"
             aria-label="Next tab"
             onClick={() => move(1)}
-            className="absolute bottom-[-22.5px] left-1/2 -translate-x-1/2 text-white transition-opacity duration-300 ease-linear hover:opacity-20"
+            className="absolute bottom-[-22.5px] left-1/2 -translate-x-1/2 text-black transition-opacity duration-300 ease-linear hover:opacity-20"
           >
             <Caret direction="down" />
           </button>

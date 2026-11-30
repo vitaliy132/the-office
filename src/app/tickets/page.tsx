@@ -9,7 +9,7 @@ const tiers = [
 ];
 
 const requestClass =
-  "block border border-black px-[2em] py-[10px] text-center leading-[2.5em] uppercase transition-colors duration-300 ease-linear hover:bg-black hover:text-white";
+  "block border border-white px-[2em] py-[10px] text-center leading-[2.5em] uppercase transition-colors duration-300 ease-linear hover:bg-white hover:text-black";
 
 export default function TicketsPage() {
   const ticketEvent =
@@ -20,7 +20,7 @@ export default function TicketsPage() {
       <table className="w-full border-separate border-spacing-[10px] text-[10px] leading-none">
         <tbody>
           <tr>
-            <td className="w-[1%] border border-black p-[5px] text-center align-middle whitespace-nowrap uppercase">
+            <td className="w-[1%] border border-white p-[5px] text-center align-middle whitespace-nowrap uppercase">
               <span className="my-[0.1em] block text-[14px] leading-none">
                 {ticketEvent.day}
               </span>

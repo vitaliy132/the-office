@@ -15,7 +15,7 @@ function submitToInbox(event: FormEvent<HTMLFormElement>) {
 }
 
 const fieldClass =
-  "mt-2 w-full border-b border-black bg-transparent py-2 text-[10px] text-black outline-none placeholder:text-black/40";
+  "mt-2 w-full border-b border-white bg-transparent py-2 text-[10px] text-white outline-none placeholder:text-white/40";
 
 export default function ContactPage() {
   return (
@@ -81,7 +81,7 @@ export default function ContactPage() {
           </label>
           <button
             type="submit"
-            className="border border-black px-[2em] py-[10px] leading-[2.5em] uppercase transition-colors duration-300 ease-linear hover:bg-black hover:text-white"
+            className="border border-white px-[2em] py-[10px] leading-[2.5em] uppercase transition-colors duration-300 ease-linear hover:bg-white hover:text-black"
           >
             Send message
           </button>

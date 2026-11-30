@@ -183,13 +183,13 @@ export function IntroLoader() {
       aria-hidden
     >
       {/* Soft grain veil over site while loading */}
-      <div className="intro-veil pointer-events-none absolute inset-0 bg-black/40 backdrop-blur-md" />
+      <div className="intro-veil pointer-events-none absolute inset-0 bg-white/40 backdrop-blur-md" />
 
-      <div className="intro-panel-top absolute inset-x-0 top-0 z-[1] h-[51%] border-b border-white/10 bg-[#050505]/90 backdrop-blur-2xl" />
-      <div className="intro-panel-bottom absolute inset-x-0 bottom-0 z-[1] h-[51%] bg-[#050505]/90 backdrop-blur-2xl" />
+      <div className="intro-panel-top absolute inset-x-0 top-0 z-[1] h-[51%] border-b border-black/10 bg-[#fafafa]/90 backdrop-blur-2xl" />
+      <div className="intro-panel-bottom absolute inset-x-0 bottom-0 z-[1] h-[51%] bg-[#fafafa]/90 backdrop-blur-2xl" />
 
       <div className="intro-content pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6">
-        <p className="mb-6 flex overflow-hidden font-sans text-[10px] tracking-[0.45em] text-white/40 uppercase">
+        <p className="mb-6 flex overflow-hidden font-sans text-[10px] tracking-[0.45em] text-black/40 uppercase">
           {word.split("").map((char, i) => (
             <span key={`${char}-${i}`} className="inline-block overflow-hidden">
               <span className="intro-word-letter inline-block">
@@ -201,26 +201,26 @@ export function IntroLoader() {
 
         <div className="intro-logo-mask will-change-[clip-path]">
           <div className="intro-logo-inner will-change-transform">
-            <LogoMark size="hero" priority />
+            <LogoMark size="hero" priority className="brightness-0" />
           </div>
         </div>
 
-        <div className="intro-rule mt-10 h-px w-44 origin-center scale-x-0 bg-gradient-to-r from-transparent via-white/50 to-transparent sm:w-64" />
+        <div className="intro-rule mt-10 h-px w-44 origin-center scale-x-0 bg-gradient-to-r from-transparent via-black/50 to-transparent sm:w-64" />
 
         <div className="intro-meta mt-8 flex w-52 flex-col items-center gap-3 sm:w-64">
-          <div className="flex w-full items-center justify-between font-sans text-[10px] tracking-[0.35em] text-white/40 uppercase">
+          <div className="flex w-full items-center justify-between font-sans text-[10px] tracking-[0.35em] text-black/40 uppercase">
             <span>Loading</span>
             <span
               ref={progressRef}
-              className="tabular-nums text-white/55"
+              className="tabular-nums text-black/55"
             >
               000
             </span>
           </div>
-          <div className="h-px w-full overflow-hidden bg-white/10">
+          <div className="h-px w-full overflow-hidden bg-black/10">
             <div
               ref={barRef}
-              className="h-full w-full origin-left scale-x-0 bg-white/75"
+              className="h-full w-full origin-left scale-x-0 bg-black/75"
             />
           </div>
         </div>

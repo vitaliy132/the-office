@@ -42,7 +42,7 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
     <>
       <div
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-[25] bg-white transition-opacity duration-[400ms] ease-linear motion-reduce:transition-none ${
+        className={`fixed inset-0 z-[25] bg-black transition-opacity duration-[400ms] ease-linear motion-reduce:transition-none ${
           menuOpen ? "opacity-[0.98]" : "pointer-events-none opacity-0"
         }`}
       />
@@ -55,7 +55,7 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
           size="custom"
           priority
           alt=""
-          className="h-[80px] w-auto brightness-0"
+          className="h-[80px] w-auto"
         />
       </Link>
 
@@ -104,19 +104,19 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
             className="relative mt-[3px] h-[18px] w-[30px] shrink-0"
           >
             <span
-              className={`absolute right-0 h-0.5 bg-black transition-all duration-500 ease-in-out motion-reduce:transition-none ${
+              className={`absolute right-0 h-0.5 bg-white transition-all duration-500 ease-in-out motion-reduce:transition-none ${
                 menuOpen
                   ? "top-1/2 w-full -translate-y-1/2 rotate-45"
                   : "top-0 w-full"
               }`}
             />
             <span
-              className={`absolute top-1/2 right-0 h-0.5 -translate-y-1/2 bg-black transition-all duration-500 ease-in-out motion-reduce:transition-none ${
+              className={`absolute top-1/2 right-0 h-0.5 -translate-y-1/2 bg-white transition-all duration-500 ease-in-out motion-reduce:transition-none ${
                 menuOpen ? "w-0 opacity-0" : "w-4/5 opacity-100"
               }`}
             />
             <span
-              className={`absolute right-0 h-0.5 bg-black transition-all duration-500 ease-in-out motion-reduce:transition-none ${
+              className={`absolute right-0 h-0.5 bg-white transition-all duration-500 ease-in-out motion-reduce:transition-none ${
                 menuOpen
                   ? "top-1/2 w-full -translate-y-1/2 -rotate-45"
                   : "top-4 w-3/5"

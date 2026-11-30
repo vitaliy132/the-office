@@ -2,10 +2,10 @@
 @import "lenis/dist/lenis.css";
 
 :root {
-  --background: #050505;
-  --foreground: #ffffff;
-  --muted: rgba(255, 255, 255, 0.45);
-  --line: rgba(255, 255, 255, 0.14);
+  --background: #fafafa;
+  --foreground: #000000;
+  --muted: rgba(0, 0, 0, 0.45);
+  --line: rgba(0, 0, 0, 0.14);
 }
 
 @theme inline {
@@ -26,18 +26,18 @@ html.intro-locked {
 
 body {
   min-height: 100%;
-  color: #fff;
+  color: #000;
   font-family: var(--font-neue-montreal), system-ui, sans-serif;
   background:
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(255, 255, 255, 0.07), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 90% 20%, rgba(255, 255, 255, 0.04), transparent 50%),
-    radial-gradient(ellipse 50% 60% at 50% 110%, rgba(255, 255, 255, 0.035), transparent 55%),
-    #050505;
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(0, 0, 0, 0.07), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 20%, rgba(0, 0, 0, 0.04), transparent 50%),
+    radial-gradient(ellipse 50% 60% at 50% 110%, rgba(0, 0, 0, 0.035), transparent 55%),
+    #fafafa;
   background-attachment: fixed;
 }
 
 ::selection {
-  background: rgba(255, 255, 255, 0.85);
-  color: #000;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
 }
 

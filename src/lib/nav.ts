@@ -1,7 +1,7 @@
 export const navLinks = [
   { href: "/home", label: "Home" },
   { href: "/about", label: "About Us" },
-  { href: "/events", label: "Our Events" },
+  { href: "/events", label: "Upcoming Events" },
   { href: "/artists", label: "Our Artists" },
   { href: "/tickets", label: "Tickets" },
   { href: "/portfolio", label: "Portfolio" },

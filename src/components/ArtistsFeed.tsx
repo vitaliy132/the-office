@@ -13,7 +13,7 @@ export function ArtistsFeed({ artists }: { artists: ArtistEntry[] }) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   return (
-    <div className="relative min-h-svh bg-white text-black">
+    <div className="relative min-h-svh bg-black text-white">
       <CornerHeader currentHref="/artists" />
 
       <ul
