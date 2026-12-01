@@ -191,7 +191,7 @@ export function CornerHeader({ currentHref }: { currentHref: string }) {
                     <Link
                       href={link.href}
                       tabIndex={menuOpen ? 0 : -1}
-                      className="block whitespace-nowrap opacity-100 transition-opacity duration-300 ease-linear hover:opacity-100 focus-visible:opacity-100 [@media(hover:hover)]:opacity-20"
+                      className="whitespace-nowrap opacity-100 transition-opacity duration-300 ease-linear hover:opacity-100 focus-visible:opacity-100 max-md:flex max-md:min-h-11 max-md:items-center max-md:justify-end md:block [@media(hover:hover)]:opacity-20"
                     >
                       {link.label}
                     </Link>

@@ -7,7 +7,7 @@ export default function ContactPage() {
         <p>
           <a
             href="mailto:info@theofficesoundz.com"
-            className="text-[14px] leading-none uppercase"
+            className="text-[14px] leading-none uppercase max-md:inline-flex max-md:min-h-11 max-md:items-center"
           >
             info@theofficesoundz.com
           </a>
@@ -18,7 +18,7 @@ export default function ContactPage() {
             href="https://www.instagram.com/theofficesoundz/"
             target="_blank"
             rel="noopener noreferrer"
-            className="uppercase hover:opacity-60"
+            className="uppercase hover:opacity-60 max-md:inline-flex max-md:min-h-11 max-md:items-center"
           >
             Instagram
           </a>
@@ -28,7 +28,7 @@ export default function ContactPage() {
             href="https://chat.whatsapp.com/J10JggUuroq3DJrfS6hxgT?mode=gi_t"
             target="_blank"
             rel="noopener noreferrer"
-            className="uppercase hover:opacity-60"
+            className="uppercase hover:opacity-60 max-md:inline-flex max-md:min-h-11 max-md:items-center"
           >
             WhatsApp
           </a>

@@ -9,6 +9,27 @@ function gateDate(date: string) {
   return `${day.padStart(2, "0")}.${month.padStart(2, "0")}`;
 }
 
+function GateVenue({ venue, city, cover }: { venue: string; city: string; cover?: boolean }) {
+  if (!cover) {
+    return (
+      <>
+        {venue}, {city}
+      </>
+    );
+  }
+
+  return (
+    <span className="whitespace-nowrap">
+      {venue.slice(0, 1)}
+      <span className="relative inline-block">
+        <span className="invisible">{venue.slice(1, 9)}</span>
+        <span className="absolute inset-0 bg-black" aria-hidden="true" />
+      </span>
+      {`${venue.slice(9)}, ${city}`}
+    </span>
+  );
+}
+
 export function GreetingGate() {
   return (
     <section className="relative bg-white text-black sm:h-svh sm:overflow-hidden">
@@ -24,7 +45,7 @@ export function GreetingGate() {
             fill
             priority
             sizes="(min-width: 640px) 50vw, 100vw"
-            className="object-cover object-[center_42%] grayscale"
+            className="object-cover object-[center_58%] grayscale sm:object-[center_42%]"
           />
         </div>
 
@@ -39,22 +60,28 @@ export function GreetingGate() {
           </h1>
 
           <div className="mt-auto pt-8 lg:pt-12">
-            <ul className="flex flex-col gap-[0.7rem] font-sans text-[13px] leading-none text-black sm:text-sm">
+            <ul className="flex flex-col gap-4 font-sans text-[13px] leading-none text-black sm:text-sm">
               {gateNights.map((event) => (
                 <li
                   key={event.id}
-                  className="grid grid-cols-[3.15rem_minmax(0,1fr)] items-baseline gap-x-3 lg:grid-cols-[3.4rem_minmax(0,1.15fr)_minmax(0,1.15fr)] lg:gap-x-4"
+                  className="grid grid-cols-[3.15rem_minmax(0,1fr)_auto] items-center gap-x-3 lg:grid-cols-[3.4rem_minmax(0,1.15fr)_minmax(0,1.15fr)_auto] lg:gap-x-4"
                 >
                   <span className="tabular-nums">{gateDate(event.date)}</span>
                   <span className="min-w-0">
                     <span className="block">{event.title}</span>
                     <span className="mt-1 block text-black/70 lg:hidden">
-                      {event.venue}, {event.city}
+                      <GateVenue venue={event.venue} city={event.city} cover={event.coverVenue} />
                     </span>
                   </span>
                   <span className="hidden lg:block">
-                    {event.venue}, {event.city}
+                    <GateVenue venue={event.venue} city={event.city} cover={event.coverVenue} />
                   </span>
+                  <Link
+                    href={event.href}
+                    className="inline-flex h-11 items-center justify-center bg-black px-3 text-[10px] font-medium tracking-[0.14em] text-white uppercase transition-colors hover:bg-neutral-800 sm:px-4 sm:text-[11px] sm:tracking-[0.18em]"
+                  >
+                    {event.action}
+                  </Link>
                 </li>
               ))}
             </ul>

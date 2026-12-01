@@ -1,6 +1,7 @@
 export type PastPhoto = {
   src: string;
   tall: boolean;
+  focus?: string;
 };
 
 export type PastEvent = {
@@ -47,7 +48,7 @@ export const pastEvents: PastEvent[] = [
       { src: "/portfolio/LB-FreedomMillsTheOffice-8941-2.jpg", tall: false },
       { src: "/portfolio/LB-FreedomMillsTheOffice-8941.jpg", tall: true },
       { src: "/portfolio/LB-FreedomMillsTheOffice-8978.jpg", tall: false },
-      { src: "/portfolio/LB-FreedomMillsTheOffice-9014.jpg", tall: false },
+      { src: "/portfolio/LB-FreedomMillsTheOffice-9014.jpg", tall: false, focus: "center 58%" },
       { src: "/portfolio/LB-FreedomMillsTheOffice-9161.jpg", tall: true },
     ],
   },

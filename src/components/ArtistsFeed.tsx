@@ -18,17 +18,21 @@ export function ArtistsFeed({ artists }: { artists: ArtistEntry[] }) {
 
       <ul
         className={`fixed right-5 bottom-5 z-20 text-right md:right-[75px] md:bottom-[75px] ${cornerListClass}`}
+        data-lenis-prevent
         style={cornerListStyle()}
-        onMouseLeave={() => setActiveId(null)}
+        onMouseLeave={() => {
+          if (window.matchMedia("(pointer: coarse)").matches) return;
+          setActiveId(null);
+        }}
       >
         {artists.map((artist) => {
           const active = activeId === artist.id;
           const dimmed = activeId !== null && !active;
           return (
-            <li key={artist.id} className="mt-2.5 first:mt-0">
+            <li key={artist.id} className="md:mt-2.5 md:first:mt-0">
               <button
                 type="button"
-                className={`block font-sans text-[15px] leading-[15px] uppercase transition-opacity duration-300 ease-linear ${
+                className={`block min-h-11 py-3 font-sans text-[15px] leading-[15px] uppercase transition-opacity duration-300 ease-linear md:min-h-0 md:py-0 ${
                   dimmed ? "opacity-20" : "opacity-100"
                 }`}
                 onMouseEnter={() => setActiveId(artist.id)}
@@ -52,7 +56,7 @@ export function ArtistsFeed({ artists }: { artists: ArtistEntry[] }) {
                   />
                 </div>
                 <p className="mt-3 shrink-0 text-center font-sans text-[12px] tracking-[0.18em] uppercase">
-                  DJ/Producer
+                  {artist.role ?? "DJ/Producer"}
                 </p>
               </div>
             </li>

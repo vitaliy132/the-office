@@ -11,8 +11,15 @@ export const metadata: Metadata = {
   description: "Upcoming nights from The Office.",
 };
 
-export default async function EventsPage() {
+export default async function EventsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string | string[] }>;
+}) {
   await connection();
+  const { page } = await searchParams;
+  const requested = Array.isArray(page) ? page[0] : page;
+  const initialPage = requested === "2" ? 1 : 0;
   let housePartySoldOut = false;
 
   try {
@@ -21,5 +28,11 @@ export default async function EventsPage() {
     housePartySoldOut = false;
   }
 
-  return <EventsFeed housePartySoldOut={housePartySoldOut} />;
+  return (
+    <EventsFeed
+      key={initialPage}
+      housePartySoldOut={housePartySoldOut}
+      initialPage={initialPage}
+    />
+  );
 }

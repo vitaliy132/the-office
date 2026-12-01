@@ -78,7 +78,7 @@ export function TicketForm({
           <p>Thank you.</p>
           {night ? <p className="mt-3">{night}</p> : null}
         </div>
-        <address className="-ml-5 mt-16 w-[calc(100%+2.5rem)] text-center font-mono text-[12px] tracking-[0.42em] uppercase not-italic md:-ml-[75px] md:w-[calc(100%+75px)]">
+        <address className="-ml-5 mt-28 w-[calc(100%+2.5rem)] text-center font-mono text-[12px] tracking-[0.42em] uppercase not-italic md:-ml-[75px] md:w-[calc(100%+75px)]">
           <p className="pl-[0.42em]">20 St John’s terrace</p>
           <p className="mt-4 pl-[0.42em] text-center">LS3 1DY</p>
         </address>

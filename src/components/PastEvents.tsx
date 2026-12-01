@@ -82,7 +82,7 @@ export function PastEvents() {
                 initial={{ opacity: 0, x: reduceMotion ? 0 : 48 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.55, ease, delay: reduceMotion ? 0 : 0.12 }}
-                className="flex min-w-0 flex-1 gap-3 overflow-x-auto pb-2"
+                className="flex min-w-0 flex-1 touch-pan-x gap-3 overflow-x-auto overscroll-x-contain pb-2"
                 data-lenis-prevent
               >
                 {active.photos.map((photo) => (
@@ -98,6 +98,7 @@ export function PastEvents() {
                       fill
                       sizes="(min-width: 768px) 40vw, 70vw"
                       className="object-cover grayscale"
+                      style={photo.focus ? { objectPosition: photo.focus } : undefined}
                     />
                   </li>
                 ))}
@@ -105,7 +106,7 @@ export function PastEvents() {
             </div>
           ) : (
             <ul
-              className="mx-auto flex w-max max-w-full items-start gap-6 overflow-x-auto px-5 pb-10 md:px-16"
+              className="mx-auto flex w-max max-w-full touch-pan-x items-start gap-6 overflow-x-auto overscroll-x-contain px-5 pb-10 md:px-16"
               data-lenis-prevent
             >
               {pastEvents.map((event) => (

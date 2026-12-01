@@ -103,7 +103,7 @@ export function HomeMenu() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="block py-2 text-center font-sans text-[22px] leading-none uppercase transition-opacity duration-300 ease-linear hover:opacity-20"
+                className="flex min-h-11 items-center justify-center text-center font-sans text-[22px] leading-none uppercase transition-opacity duration-300 ease-linear hover:opacity-20"
               >
                 {link.label}
               </Link>

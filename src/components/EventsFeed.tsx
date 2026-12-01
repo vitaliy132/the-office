@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -60,22 +60,103 @@ function Signoff() {
   );
 }
 
-function BuyTickets({ night, soldOut = false }: { night: string; soldOut?: boolean }) {
-  const className = "border border-white px-8 py-3 font-mono text-[11px] tracking-[0.28em] uppercase";
+const ticketControlClass =
+  "pointer-events-auto border border-white bg-black px-8 py-3 font-mono text-[11px] tracking-[0.28em] uppercase";
+
+const floatGap = 16;
+
+function TicketDock({ children }: { children: ReactNode }) {
+  const slotRef = useRef<HTMLDivElement>(null);
+  const [floating, setFloating] = useState(false);
+
+  useLayoutEffect(() => {
+    const slot = slotRef.current;
+    if (!slot) return;
+
+    const phone = window.matchMedia("(max-width: 767px)");
+
+    const update = () => {
+      const control = slot.querySelector("a, button, p");
+      if (!(control instanceof HTMLElement) || !phone.matches) {
+        slot.style.minHeight = "";
+        setFloating(false);
+        return;
+      }
+
+      const controlHeight = control.getBoundingClientRect().height;
+      slot.style.minHeight = `${controlHeight + floatGap}px`;
+      const floatTop = window.innerHeight - floatGap - controlHeight;
+      setFloating(slot.getBoundingClientRect().top > floatTop + 0.5);
+    };
+
+    update();
+    const started = performance.now();
+    let frame = 0;
+    const follow = () => {
+      update();
+      if (performance.now() - started < 800) {
+        frame = requestAnimationFrame(follow);
+      }
+    };
+    frame = requestAnimationFrame(follow);
+
+    const observer = new ResizeObserver(update);
+    observer.observe(document.documentElement);
+    window.addEventListener("scroll", update, { passive: true, capture: true });
+    window.addEventListener("resize", update);
+    phone.addEventListener("change", update);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", update, { capture: true });
+      window.removeEventListener("resize", update);
+      phone.removeEventListener("change", update);
+    };
+  }, []);
 
   return (
-    <div className="mt-8 flex justify-center pb-4">
+    <div ref={slotRef} className="mt-8 flex justify-center pb-4">
+      <div
+        className={
+          floating
+            ? "pointer-events-none fixed bottom-4 left-0 z-20 flex w-full justify-center"
+            : "flex justify-center"
+        }
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function BuyTickets({ night, soldOut = false }: { night: string; soldOut?: boolean }) {
+  return (
+    <TicketDock>
       {soldOut ? (
-        <p className={className}>Sold out</p>
+        <p className={ticketControlClass}>Sold out</p>
       ) : (
         <Link
           href={`/tickets?night=${night}`}
-          className={`${className} transition-colors duration-300 hover:bg-white hover:text-black`}
+          className={`${ticketControlClass} transition-colors duration-300 hover:bg-white hover:text-black`}
         >
           Get Tickets
         </Link>
       )}
-    </div>
+    </TicketDock>
+  );
+}
+
+function UnreleasedTickets() {
+  return (
+    <TicketDock>
+      <button
+        type="button"
+        className={`${ticketControlClass} transition-colors duration-300 hover:bg-white hover:text-black`}
+      >
+        Tickets unreleased
+      </button>
+    </TicketDock>
   );
 }
 
@@ -160,8 +241,14 @@ const rooms = [
   ["THE BASEMENT", "Techno / Hard Dance"],
 ] as const;
 
-export function EventsFeed({ housePartySoldOut = false }: { housePartySoldOut?: boolean }) {
-  const [index, setIndex] = useState(0);
+export function EventsFeed({
+  housePartySoldOut = false,
+  initialPage = 0,
+}: {
+  housePartySoldOut?: boolean;
+  initialPage?: number;
+}) {
+  const [index, setIndex] = useState(initialPage === 1 ? 1 : 0);
   const [direction, setDirection] = useState(1);
   const reduceMotion = useReducedMotion();
   const pageCount = 2;
@@ -233,14 +320,13 @@ export function EventsFeed({ housePartySoldOut = false }: { housePartySoldOut?: 
               <p>
                 House Party 3.0 is the next instalment from The Office. One
                 house in Hyde Park will be taken over and fully transformed
-                into The Office for the night. Expect a fat rig built to be
+                into The Office for the night. Expect a rig built to be
                 felt as much as heard, professional lighting, and a line-up of
                 local DJs and artists keeping the floor moving from the first
                 track to the last. If you&apos;ve been to one of our house
                 parties before, you know how it goes. If you haven&apos;t, this
-                is the one to start with. The location stays classified until
-                16:00 on the day, when it will be released in the community
-                chat. No leaks, no early access, no exceptions.
+                is the one to start with. The location stays classified.
+                No leaks, no early access, no exceptions.
               </p>
               <p>
                 Doors open @22:00. First come, first served. Once we hit
@@ -251,11 +337,13 @@ export function EventsFeed({ housePartySoldOut = false }: { housePartySoldOut?: 
           </Section>
 
           <Section title="DRESS CODE">
-            <p className={copy}>
-              OFFICE ATTIRE IS MANDATORY. Shirts, ties, suits, blazers.
-              Business casual is acceptable. Business chaotic is encouraged.
-              Employees found in joggers will be sent to HR.
-            </p>
+            <div className={`space-y-2 ${copy}`}>
+              <p>
+                OFFICE ATTIRE IS MANDATORY. Shirts, ties, suits, blazers.
+                Business casual is acceptable. Business chaotic is encouraged.
+              </p>
+              <p>NO TIE. NO ENTRY</p>
+            </div>
           </Section>
 
           <Signoff />
@@ -277,7 +365,12 @@ export function EventsFeed({ housePartySoldOut = false }: { housePartySoldOut?: 
           <div className={`mt-3 space-y-0.5 ${copy}`}>
             <p>TO: All Colleagues</p>
             <p>FROM: The Office, Head Office</p>
-            <p>SUBJECT: SERUM AND Y U QT</p>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>SUBJECT:</span>
+              <Redaction className="w-24 max-w-[28%]" label="Headliner classified" />
+              <span>AND</span>
+              <Redaction className="w-28 max-w-[34%]" label="Headliner classified" />
+            </p>
             <p>PRIORITY: URGENT</p>
           </div>
 
@@ -348,7 +441,7 @@ export function EventsFeed({ housePartySoldOut = false }: { housePartySoldOut?: 
           </Section>
 
           <Signoff />
-          <BuyTickets night="file-002" />
+          <UnreleasedTickets />
         </FaxPage>
         )}
           </motion.div>

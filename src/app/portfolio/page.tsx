@@ -117,6 +117,86 @@ export default function PortfolioPage() {
             />
           </div>
         </div>
+
+        <div className="flex items-start gap-[var(--g)]">
+          <Frame
+            src="/portfolio/LB-THEOFFICE-0518.jpg"
+            aspect="2/3"
+            className="shrink-0"
+            style={{ width: side }}
+            sizes="32vw"
+          />
+          <div className="flex min-w-0 flex-1 flex-col gap-[var(--g)]">
+            <Frame
+              src="/portfolio/LB-FreedomMillsTheOffice-8400.jpg"
+              aspect="3/2"
+              className="w-full"
+              sizes="36vw"
+            />
+            <Frame
+              src="/portfolio/LB-FreedomMillsTheOffice-8402.jpg"
+              aspect="3/2"
+              className="w-full"
+              sizes="36vw"
+            />
+          </div>
+          <Frame
+            src="/portfolio/LB-FreedomMillsTheOffice-8618-2.jpg"
+            aspect="2/3"
+            className="shrink-0"
+            style={{ width: side }}
+            sizes="32vw"
+          />
+        </div>
+
+        <div className="flex items-start gap-[var(--g)]">
+          <div
+            className="flex shrink-0 flex-col gap-[var(--g)]"
+            style={{ width: wide }}
+          >
+            <Frame
+              src="/portfolio/LB-FreedomMillsTheOffice-8887.jpg"
+              aspect="3/2"
+              className="w-full"
+              sizes="58vw"
+            />
+            <Frame
+              src="/portfolio/LB-FreedomMillsTheOffice-8941.jpg"
+              aspect="2/3"
+              className="w-full"
+              sizes="58vw"
+            />
+          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-[var(--g)]">
+            <Frame
+              src="/portfolio/LB-FreedomMillsTheOffice-8978.jpg"
+              aspect="2/3"
+              className="w-full"
+              sizes="42vw"
+            />
+            <Frame
+              src="/portfolio/LB-FreedomMillsTheOffice-9014.jpg"
+              aspect="2/3"
+              className="w-full"
+              sizes="42vw"
+            />
+          </div>
+        </div>
+
+        <div className="flex items-start gap-[var(--g)]">
+          <Frame
+            src="/portfolio/LB-FreedomMillsTheOffice-9161.jpg"
+            aspect="2/3"
+            className="min-w-0 flex-1"
+            sizes="50vw"
+          />
+          <Frame
+            src="/portfolio/house-party-2-2.jpeg"
+            aspect="2/3"
+            className="min-w-0 flex-1"
+            sizes="50vw"
+          />
+        </div>
       </div>
     </section>
   );
