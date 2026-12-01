@@ -7,19 +7,23 @@ import { CornerHeader } from "@/components/CornerHeader";
 import { pastEvents, type PastEvent } from "@/lib/past-events";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+const routeFadeMs = 400;
 
 function PosterFrame({
   event,
   colored,
+  layout,
 }: {
   event: PastEvent;
   colored?: boolean;
+  layout: boolean;
 }) {
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
-      layoutId={`poster-${event.id}`}
+      layoutId={layout ? `poster-${event.id}` : undefined}
+      initial={layout ? false : undefined}
       transition={{ duration: reduceMotion ? 0 : 0.65, ease }}
       className="relative aspect-[4/5] w-full"
     >
@@ -49,8 +53,21 @@ function EventName({ title }: { title: string }) {
 
 export function PastEvents() {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [layoutOn, setLayoutOn] = useState(false);
   const reduceMotion = useReducedMotion();
   const active = pastEvents.find((event) => event.id === activeId) ?? null;
+
+  useEffect(() => {
+    if (reduceMotion === null) return;
+
+    if (reduceMotion) {
+      setLayoutOn(true);
+      return;
+    }
+
+    const timeout = window.setTimeout(() => setLayoutOn(true), routeFadeMs);
+    return () => window.clearTimeout(timeout);
+  }, [reduceMotion]);
 
   useEffect(() => {
     if (!activeId) return;
@@ -67,7 +84,10 @@ export function PastEvents() {
     <div className="min-h-svh bg-black text-white">
       <CornerHeader currentHref="/previous-events" />
       <LayoutGroup>
-        <div className="flex min-h-svh flex-col pt-28 pb-8 md:pt-40">
+        <motion.div
+          layoutRoot
+          className="flex min-h-svh flex-col pt-28 pb-8 md:pt-40"
+        >
           {active ? (
             <div className="flex min-h-0 flex-1 flex-col gap-6 px-5 pb-8 md:flex-row md:items-center md:px-10 lg:px-16">
               <button
@@ -76,7 +96,7 @@ export function PastEvents() {
                 aria-label={`Close ${active.title}`}
                 className="mx-auto w-[70vw] max-w-sm shrink-0 md:mx-0 md:w-[min(34vw,420px)]"
               >
-                <PosterFrame event={active} colored />
+                <PosterFrame event={active} colored layout={layoutOn} />
                 <EventName title={active.title} />
               </button>
               <motion.ul
@@ -121,14 +141,14 @@ export function PastEvents() {
                     onClick={() => setActiveId(event.id)}
                     className="group w-full text-left"
                   >
-                    <PosterFrame event={event} />
+                    <PosterFrame event={event} layout={layoutOn} />
                     <EventName title={event.title} />
                   </button>
                 </li>
               ))}
             </ul>
           )}
-        </div>
+        </motion.div>
       </LayoutGroup>
     </div>
   );
