@@ -27,7 +27,8 @@ function PosterFrame({
         src={event.poster}
         alt=""
         fill
-        sizes="(min-width: 768px) 34vw, 70vw"
+        priority
+        sizes="(min-width: 768px) 288px, 68vw"
         className={`object-contain transition duration-500 ${
           colored
             ? ""
@@ -96,7 +97,11 @@ export function PastEvents() {
                       src={photo.src}
                       alt={`${active.title} at The Office`}
                       fill
-                      sizes="(min-width: 768px) 40vw, 70vw"
+                      sizes={
+                        photo.tall
+                          ? "(min-width: 768px) 39vh, 24vh"
+                          : "(min-width: 768px) 69vh, 43vh"
+                      }
                       className="object-cover grayscale"
                       style={photo.focus ? { objectPosition: photo.focus } : undefined}
                     />
