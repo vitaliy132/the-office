@@ -21,7 +21,10 @@ const neueMontreal = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "The Office",
+  title: {
+    default: "The Office",
+    template: "The Office — %s",
+  },
   description: "The Office — music, events, and culture.",
 };
 

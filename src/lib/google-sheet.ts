@@ -1,5 +1,6 @@
 import { google } from "googleapis";
 import { formatLondon, type TicketEntry } from "./google-doc";
+import { googleAuth } from "./google-auth";
 import { ticketNights } from "./ticket-nights";
 
 const headers = ["Submitted", "Time", "Night", "First name", "Last name", "Email", "Telephone"] as const;
@@ -74,7 +75,7 @@ export async function appendTicketRow(
       throw new Error("Google Sheet header is not the ticket columns");
     }
 
-    const range = sheetRange(title, "A1:F1");
+    const range = sheetRange(title, `A1:${lastColumn()}1`);
     await sheets.spreadsheets.values.update({
       spreadsheetId,
       range,
@@ -145,18 +146,13 @@ function sheetRange(title: string, cells: string) {
 }
 
 async function openSheet() {
-  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-  const key = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+  const auth = googleAuth("https://www.googleapis.com/auth/spreadsheets");
   const spreadsheetId = process.env.GOOGLE_SHEET_ID;
 
-  if (!email || !key || !spreadsheetId) {
+  if (!auth || !spreadsheetId) {
     throw new Error("Google Sheets is not configured");
   }
 
-  const auth = new google.auth.GoogleAuth({
-    credentials: { client_email: email, private_key: key },
-    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-  });
   const sheets = google.sheets({ version: "v4", auth });
   const spreadsheet = await sheets.spreadsheets.get({ spreadsheetId });
   const sheet = spreadsheet.data.sheets?.[0];

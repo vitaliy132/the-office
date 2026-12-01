@@ -7,7 +7,7 @@ import { housePartyTicketLimit } from "@/lib/ticket-nights";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "The Office — Upcoming Events",
+  title: "Upcoming Events",
   description: "Upcoming nights from The Office.",
 };
 

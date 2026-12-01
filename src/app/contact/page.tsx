@@ -1,8 +1,14 @@
-import { WorshipPanel } from "@/components/WorshipPanel";
+import type { Metadata } from "next";
+import { CornerPanel } from "@/components/CornerPanel";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Email, Instagram, and WhatsApp for The Office.",
+};
 
 export default function ContactPage() {
   return (
-    <WorshipPanel currentHref="/contact">
+    <CornerPanel currentHref="/contact">
       <div className="px-[10px] pb-2 text-[10px] leading-[1.6]">
         <p>
           <a
@@ -34,6 +40,6 @@ export default function ContactPage() {
           </a>
         </p>
       </div>
-    </WorshipPanel>
+    </CornerPanel>
   );
 }

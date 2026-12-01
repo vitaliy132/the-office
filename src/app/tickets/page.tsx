@@ -8,7 +8,7 @@ import { housePartyTicketLimit, isTicketNightId, ticketNights } from "@/lib/tick
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "The Office — Tickets",
+  title: "Tickets",
   description: "Request tickets for a night from The Office.",
 };
 

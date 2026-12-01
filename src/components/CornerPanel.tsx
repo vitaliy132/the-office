@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { CornerHeader, cornerListStyle } from "@/components/CornerHeader";
 
-export function WorshipPanel({
+export function CornerPanel({
   currentHref,
   children,
 }: {

@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { CornerHeader } from "@/components/CornerHeader";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Leeds-born DJ collective and events company. Intimate, high-energy nights from The Office.",
+};
 
 export default function AboutPage() {
   return (

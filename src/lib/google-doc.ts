@@ -1,5 +1,6 @@
 import { google } from "googleapis";
 import { isValidEmail } from "./email";
+import { googleAuth } from "./google-auth";
 import { isTicketNightId, ticketNights } from "./ticket-nights";
 
 export type TicketEntry = {
@@ -60,18 +61,13 @@ export function buildTicketBlock(entry: TicketEntry, submittedAt: Date) {
 }
 
 export async function appendTicketEntry(entry: TicketEntry, submittedAt = new Date()) {
-  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-  const key = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+  const auth = googleAuth("https://www.googleapis.com/auth/documents");
   const documentId = process.env.GOOGLE_DOC_ID;
 
-  if (!email || !key || !documentId) {
+  if (!auth || !documentId) {
     throw new Error("Google Docs is not configured");
   }
 
-  const auth = new google.auth.GoogleAuth({
-    credentials: { client_email: email, private_key: key },
-    scopes: ["https://www.googleapis.com/auth/documents"],
-  });
   const docs = google.docs({ version: "v1", auth });
   const document = await docs.documents.get({ documentId });
   const content = document.data.body?.content ?? [];

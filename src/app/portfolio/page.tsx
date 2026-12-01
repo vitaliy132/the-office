@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { CornerHeader } from "@/components/CornerHeader";
+
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description: "Guest photos from nights at The Office.",
+};
 
 const gap = "12px";
 

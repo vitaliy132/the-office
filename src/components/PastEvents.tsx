@@ -60,12 +60,10 @@ export function PastEvents() {
   useEffect(() => {
     if (reduceMotion === null) return;
 
-    if (reduceMotion) {
-      setLayoutOn(true);
-      return;
-    }
-
-    const timeout = window.setTimeout(() => setLayoutOn(true), routeFadeMs);
+    const timeout = window.setTimeout(
+      () => setLayoutOn(true),
+      reduceMotion ? 0 : routeFadeMs,
+    );
     return () => window.clearTimeout(timeout);
   }, [reduceMotion]);
 
