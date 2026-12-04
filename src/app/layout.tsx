@@ -26,6 +26,23 @@ export const metadata: Metadata = {
     template: "The Office — %s",
   },
   description: "The Office — music, events, and culture.",
+  icons: {
+    icon: [
+      {
+        url: "/brand/icon-light.png",
+        type: "image/png",
+        sizes: "512x512",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/brand/icon-dark.png",
+        type: "image/png",
+        sizes: "512x512",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
